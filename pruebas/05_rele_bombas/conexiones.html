@@ -1,0 +1,153 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tlaloc · Prueba 05</title><style>
+:root{--brand:#2961B1;--ink:#1F2A3A;--ink2:#4B5160;--mut:#857C6A;--line:#E3DACA;--line2:#F0EBE0;--pg:#FAF7F0;--warn-s:#FDF2DC;--ok-s:#EEF3CC;--bad-s:#FCE6E6;--lime:#C7D42B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font:15px/1.55 "Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:30px}
+.k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:4px 0 6px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:80ch}
+.lead{color:var(--ink2);font-size:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.scroll{overflow-x:auto}
+.esq{display:block;width:100%;min-width:900px;height:auto}
+.esq2{display:block;width:100%;min-width:760px;height:auto}
+.det{display:block;width:100%;max-width:380px}
+.board{fill:#1F2A3A}.chip{fill:#3A4556}.usb{fill:#A3967B}
+.comp{stroke-width:1.6}
+.pin{fill:#fff;stroke:#A3967B;stroke-width:1.5}
+.pin.p-niv{fill:#2961B1;stroke:#2961B1}.pin.p-cal{fill:#7A6142;stroke:#7A6142}.pin.p-flu{fill:#5B8A1A;stroke:#5B8A1A}
+.pin.p-tip{fill:#B07300;stroke:#B07300}.pin.p-tac{fill:#7B4FB0;stroke:#7B4FB0}.pin.p-led{fill:#0E8A7E;stroke:#0E8A7E}
+.pin.p-v5{fill:#D23F3F;stroke:#D23F3F}.pin.p-v3{fill:#E07B00;stroke:#E07B00}.pin.p-gnd{fill:#1F2A3A;stroke:#fff}
+.pin.p-evit{fill:#3A4556;stroke:#6B7380}
+.t-pin{font:11.5px ui-monospace,Consolas,monospace;fill:#C9CED6}
+.t-pin.p-niv,.t-pin.p-cal,.t-pin.p-flu,.t-pin.p-tip,.t-pin.p-tac,.t-pin.p-led,.t-pin.p-v5,.t-pin.p-v3,.t-pin.p-gnd{fill:#fff;font-weight:700}
+.t-pin.p-evit{fill:#6B7380}
+.t-board{font:700 16px "Segoe UI",Arial;fill:var(--ink)}
+.t-chip{font:700 15px "Segoe UI",Arial;fill:#C9CED6}
+.t-comp{font:700 13px "Segoe UI",Arial;fill:var(--ink)}
+.t-small{font:11.5px "Segoe UI",Arial;fill:var(--mut)}
+.t-spin{font:11.5px ui-monospace,Consolas,monospace;fill:var(--ink2)}
+.t-tag{font:700 10.5px "Segoe UI",Arial;fill:var(--ink)}
+.t-div{font:700 10.5px ui-monospace,Consolas,monospace;fill:var(--ink)}
+.w{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.w.thin{stroke-width:1.4}.w.hose{stroke-width:5;opacity:.8}
+.divbox{fill:#fff;stroke-width:1.5}
+.gsym{stroke:#1F2A3A;stroke-width:1.4}
+.zig{fill:none;stroke:#7A6142;stroke-width:2}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-top:10px;color:var(--ink2)}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:18px;height:4px;border-radius:2px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+code,.pc{font:13px ui-monospace,Consolas,monospace}
+.pc{display:inline-block;padding:1px 7px;border-radius:6px;color:#fff;font-weight:700;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.warn{background:var(--warn-s);border-radius:10px;padding:12px 14px;color:#6E4A00}
+.ok{background:var(--ok-s);border-radius:10px;padding:12px 14px}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:6px;max-width:85ch}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:12.5px/1.6 ui-monospace,Consolas,monospace;background:#1F2A3A;color:#E6EFFA;border-radius:10px}
+a{color:var(--brand)}
+.pasos a{font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.panel{padding:14px}}
+@media print{.scroll{overflow:visible}.esq,.esq2{min-width:0}section{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<header><a href="../../conexiones/conexiones_tlaloc.html">← Todas las conexiones</a><div class="k" style="margin-top:10px">Prueba 05</div>
+<h1>3 bombas con TIP120</h1><p class="lead">Primero con un LED + 220 Ω en lugar de cada bomba (o la bomba fuera del agua solo 1 s). Después las bombas, siempre sumergidas. En esta prueba cada bomba se apaga sola a los 10 s.</p><p><b>Necesitas:</b> 3 TIP120 · 3 resistencias de 1 kΩ · 3 de 10 kΩ · 3 diodos 1N4007 · 3 mini bombas 3–5 V · adaptador 5 V 3 A · capacitor 470–1000 µF · mangueras</p></header>
+<section><div class="panel scroll"><svg viewBox="0 0 1300 790" class="esq" role="img" aria-label="3 bombas con TIP120"><text x="760.0" y="106" class="t-board" text-anchor="middle">ESP32 DevKit V1</text><text x="760.0" y="124" class="t-small" text-anchor="middle">30 pines · vista de frente</text><rect x="660" y="140" width="200" height="580" rx="10" class="board"/><rect x="715" y="340" width="90" height="120" rx="4" class="chip"/><text x="760" y="405" class="t-chip" text-anchor="middle">ESP32</text><rect x="735" y="716" width="50" height="22" rx="3" class="usb"/><text x="760" y="756" class="t-small" text-anchor="middle">USB → computadora</text><circle cx="660" cy="180" r="5" class="pin p-evit"/><text x="674" y="184" text-anchor="start" class="t-pin pin p-evit">EN</text><circle cx="660" cy="216" r="5" class="pin"/><text x="674" y="220" text-anchor="start" class="t-pin pin">VP · 36</text><circle cx="660" cy="252" r="5" class="pin"/><text x="674" y="256" text-anchor="start" class="t-pin pin">VN · 39</text><circle cx="660" cy="288" r="5" class="pin"/><text x="674" y="292" text-anchor="start" class="t-pin pin">D34</text><circle cx="660" cy="324" r="5" class="pin"/><text x="674" y="328" text-anchor="start" class="t-pin pin">D35</text><circle cx="660" cy="360" r="5" class="pin"/><text x="674" y="364" text-anchor="start" class="t-pin pin">D32</text><circle cx="660" cy="396" r="5" class="pin"/><text x="674" y="400" text-anchor="start" class="t-pin pin">D33</text><circle cx="660" cy="432" r="5" class="pin p-tip"/><text x="674" y="436" text-anchor="start" class="t-pin pin p-tip">D25</text><circle cx="660" cy="468" r="5" class="pin p-tip"/><text x="674" y="472" text-anchor="start" class="t-pin pin p-tip">D26</text><circle cx="660" cy="504" r="5" class="pin p-tip"/><text x="674" y="508" text-anchor="start" class="t-pin pin p-tip">D27</text><circle cx="660" cy="540" r="5" class="pin"/><text x="674" y="544" text-anchor="start" class="t-pin pin">D14</text><circle cx="660" cy="576" r="5" class="pin p-evit"/><text x="674" y="580" text-anchor="start" class="t-pin pin p-evit">D12</text><circle cx="660" cy="612" r="5" class="pin"/><text x="674" y="616" text-anchor="start" class="t-pin pin">D13</text><circle cx="660" cy="648" r="5" class="pin p-gnd"/><text x="674" y="652" text-anchor="start" class="t-pin pin p-gnd">GND</text><circle cx="660" cy="684" r="5" class="pin p-v5"/><text x="674" y="688" text-anchor="start" class="t-pin pin p-v5">VIN</text><circle cx="860" cy="180" r="5" class="pin"/><text x="846" y="184" text-anchor="end" class="t-pin pin">D23</text><circle cx="860" cy="216" r="5" class="pin"/><text x="846" y="220" text-anchor="end" class="t-pin pin">D22</text><circle cx="860" cy="252" r="5" class="pin p-evit"/><text x="846" y="256" text-anchor="end" class="t-pin pin p-evit">TX0</text><circle cx="860" cy="288" r="5" class="pin p-evit"/><text x="846" y="292" text-anchor="end" class="t-pin pin p-evit">RX0</text><circle cx="860" cy="324" r="5" class="pin"/><text x="846" y="328" text-anchor="end" class="t-pin pin">D21</text><circle cx="860" cy="360" r="5" class="pin"/><text x="846" y="364" text-anchor="end" class="t-pin pin">D19</text><circle cx="860" cy="396" r="5" class="pin"/><text x="846" y="400" text-anchor="end" class="t-pin pin">D18</text><circle cx="860" cy="432" r="5" class="pin p-evit"/><text x="846" y="436" text-anchor="end" class="t-pin pin p-evit">D5</text><circle cx="860" cy="468" r="5" class="pin"/><text x="846" y="472" text-anchor="end" class="t-pin pin">TX2 · 17</text><circle cx="860" cy="504" r="5" class="pin"/><text x="846" y="508" text-anchor="end" class="t-pin pin">RX2 · 16</text><circle cx="860" cy="540" r="5" class="pin"/><text x="846" y="544" text-anchor="end" class="t-pin pin">D4</text><circle cx="860" cy="576" r="5" class="pin p-evit"/><text x="846" y="580" text-anchor="end" class="t-pin pin p-evit">D2</text><circle cx="860" cy="612" r="5" class="pin p-evit"/><text x="846" y="616" text-anchor="end" class="t-pin pin p-evit">D15</text><circle cx="860" cy="648" r="5" class="pin p-gnd"/><text x="846" y="652" text-anchor="end" class="t-pin pin p-gnd">GND</text><circle cx="860" cy="684" r="5" class="pin"/><text x="846" y="688" text-anchor="end" class="t-pin pin">3V3</text><rect x="270" y="514" width="200" height="150" rx="9" class="comp" style="fill:#FDF2DC;stroke:#B07300"/><text x="282" y="536" text-anchor="start" class="t-comp">3 × TIP120 · bombas</text><text x="282" y="553" text-anchor="start" class="t-small">ver diagrama de bombas</text><text x="282" y="654" text-anchor="start" class="t-spin">emisores a GND · bombas a +5 V</text><line x1="270" y1="645" x2="254" y2="645" class="w" style="stroke:#D23F3F"/><line x1="270" y1="655" x2="254" y2="655" class="w" style="stroke:#1F2A3A"/><text x="250" y="649" text-anchor="end" class="t-tag" style="fill:#D23F3F">+5V</text><text x="250" y="662" text-anchor="end" class="t-tag" style="fill:#1F2A3A">GND</text><path d="M470,566 L586,566 L586,432 L660,432" class="w" style="stroke:#B07300"/><circle cx="470" cy="566" r="4" style="fill:#B07300"/><text x="460" y="570" text-anchor="end" class="t-spin">Base Q1 · P1</text><g><rect x="490" y="555" width="60" height="22" rx="5" class="divbox" style="stroke:#B07300"/><text x="520" y="570" text-anchor="middle" class="t-div">1 kΩ</text></g><path d="M470,598 L598,598 L598,468 L660,468" class="w" style="stroke:#B07300"/><circle cx="470" cy="598" r="4" style="fill:#B07300"/><text x="460" y="602" text-anchor="end" class="t-spin">Base Q2 · P2</text><g><rect x="490" y="587" width="60" height="22" rx="5" class="divbox" style="stroke:#B07300"/><text x="520" y="602" text-anchor="middle" class="t-div">1 kΩ</text></g><path d="M470,630 L610,630 L610,504 L660,504" class="w" style="stroke:#B07300"/><circle cx="470" cy="630" r="4" style="fill:#B07300"/><text x="460" y="634" text-anchor="end" class="t-spin">Base Q3 · P3</text><g><rect x="490" y="619" width="60" height="22" rx="5" class="divbox" style="stroke:#B07300"/><text x="520" y="634" text-anchor="middle" class="t-div">1 kΩ</text></g></svg></div><div class="leg"><span><i style="background:#2961B1"></i>Nivel HC-SR04</span><span><i style="background:#7A6142"></i>pH / turbidez</span><span><i style="background:#E07B00"></i>Potenciómetro (3.3 V)</span><span><i style="background:#5B8A1A"></i>Flujo YF-S401</span><span><i style="background:#B07300"></i>Bombas TIP120</span><span><i style="background:#7B4FB0"></i>Llave táctil</span><span><i style="background:#0E8A7E"></i>LEDs</span><span><i style="background:#D23F3F"></i>+5 V</span><span><i style="background:#1F2A3A"></i>GND</span><span><i style="background:#3A4556"></i>Pines a evitar (arranque / USB)</span></div></section><section><h2>Detalle del circuito</h2><div class="panel scroll"><svg viewBox="0 0 900 400" class="esq2" role="img" aria-label="Circuito de una bomba con TIP120">
+<rect x="20" y="30" width="860" height="12" rx="4" style="fill:#FCE6E6;stroke:#D23F3F"/><text x="28" y="24" class="t-tag" style="fill:#D23F3F">RIEL +5 V (adaptador)</text>
+<rect x="20" y="360" width="860" height="12" rx="4" style="fill:#ECEAE6;stroke:#1F2A3A"/><text x="28" y="392" class="t-tag" style="fill:#1F2A3A">RIEL GND (común con el GND del ESP32)</text>
+<rect x="30" y="180" width="90" height="44" rx="8" class="board"/><text x="75" y="207" text-anchor="middle" class="t-chip" style="font-size:13px">GPIO25</text>
+<text x="75" y="242" text-anchor="middle" class="t-small">P2 → D26 · P3 → D27</text>
+<line x1="120" y1="202" x2="170" y2="202" class="w" style="stroke:#B07300"/>
+<path d="M170,202 l7.5,-7 l15.0,14 l15.0,-14 l15.0,14 l15.0,-14 l7.5,7" class="zig"/><text x="215.0" y="189" text-anchor="middle" class="t-comp">R1</text><text x="215.0" y="226" text-anchor="middle" class="t-small">1 kΩ</text>
+<line x1="260" y1="202" x2="380" y2="202" class="w" style="stroke:#B07300"/>
+<circle cx="320" cy="202" r="4" style="fill:#B07300"/>
+<line x1="320" y1="202" x2="320" y2="240" class="w" style="stroke:#B07300"/>
+<path d="M320,240 l7,6.666666666666667 l-14,13.333333333333334 l14,13.333333333333334 l-14,13.333333333333334 l14,13.333333333333334 l-7,6.666666666666667" class="zig"/><text x="334" y="280.0" class="t-comp">R2</text><text x="334" y="295.0" class="t-small">10 kΩ · baja a GND</text>
+<line x1="320" y1="320" x2="320" y2="360" class="w" style="stroke:#1F2A3A"/>
+<circle cx="420" cy="202" r="48" style="fill:#fff;stroke:#B07300;stroke-width:1.8"/>
+<line x1="380" y1="202" x2="402" y2="202" class="w" style="stroke:#B07300"/>
+<line x1="402" y1="176" x2="402" y2="228" style="stroke:#1F2A3A;stroke-width:3"/>
+<line x1="402" y1="190" x2="440" y2="166" class="w" style="stroke:#1F2A3A"/><line x1="402" y1="214" x2="440" y2="238" class="w" style="stroke:#1F2A3A"/>
+<path d="M432,230 l10,10 l-13,1 z" style="fill:#1F2A3A"/>
+<text x="420" y="268" text-anchor="middle" class="t-comp">TIP120</text>
+<text x="368" y="194" class="t-tag" style="fill:#B07300">B</text><text x="446" y="160" class="t-tag">C</text><text x="446" y="252" class="t-tag">E</text>
+<line x1="440" y1="166" x2="440" y2="130" class="w" style="stroke:#1F2A3A"/><line x1="440" y1="238" x2="440" y2="360" class="w" style="stroke:#1F2A3A"/>
+<line x1="440" y1="130" x2="600" y2="130" class="w" style="stroke:#1F2A3A"/>
+<circle cx="600" cy="130" r="4" style="fill:#1F2A3A"/><circle cx="600" cy="42" r="4" style="fill:#D23F3F"/>
+<line x1="600" y1="42" x2="600" y2="66" class="w" style="stroke:#D23F3F"/>
+<circle cx="600" cy="98" r="30" style="fill:#fff;stroke:#2961B1;stroke-width:1.8"/><text x="600" y="103" text-anchor="middle" class="t-comp">P1</text>
+<line x1="600" y1="128" x2="600" y2="130" class="w" style="stroke:#1F2A3A"/>
+<text x="610" y="62" class="t-tag" style="fill:#D23F3F">rojo +</text><text x="610" y="146" class="t-tag" style="fill:#1F2A3A">negro −</text>
+<line x1="600" y1="56" x2="700" y2="56" class="w thin" style="stroke:#D23F3F"/><line x1="600" y1="130" x2="700" y2="130" class="w thin" style="stroke:#1F2A3A"/>
+<line x1="700" y1="56" x2="700" y2="80" class="w thin" style="stroke:#D23F3F"/><line x1="700" y1="106" x2="700" y2="130" class="w thin" style="stroke:#1F2A3A"/>
+<path d="M688,106 l12,-24 l12,24 z" style="fill:#fff;stroke:#1F2A3A;stroke-width:1.6"/><line x1="686" y1="81" x2="714" y2="81" style="stroke:#1F2A3A;stroke-width:3"/>
+<text x="722" y="88" class="t-comp">D1 · 1N4007</text><text x="722" y="104" class="t-small">franja (cátodo) hacia +5 V</text>
+<text x="560" y="200" class="t-small">El TIP120 es un interruptor en el cable</text>
+<text x="560" y="216" class="t-small">negro de la bomba. El GPIO solo le da</text>
+<text x="560" y="232" class="t-small">una corriente chiquita a la base; la</text>
+<text x="560" y="248" class="t-small">corriente de la bomba sale del adaptador.</text>
+<text x="560" y="276" class="t-small" style="fill:#B07300">El TIP120 pierde ≈ 1 V: la bomba</text>
+<text x="560" y="292" class="t-small" style="fill:#B07300">recibe ≈ 4 V. R2 evita que arranque</text>
+<text x="560" y="308" class="t-small" style="fill:#B07300">sola al encender el ESP32.</text>
+<g transform="translate(800,190)">
+<rect x="0" y="0" width="70" height="56" rx="4" style="fill:#3A4556"/><circle cx="35" cy="14" r="7" style="fill:#A3967B"/>
+<text x="35" y="44" text-anchor="middle" class="t-tag" style="fill:#fff">TIP120</text>
+<line x1="14" y1="56" x2="14" y2="96" style="stroke:#A3967B;stroke-width:4"/><line x1="35" y1="56" x2="35" y2="96" style="stroke:#A3967B;stroke-width:4"/><line x1="56" y1="56" x2="56" y2="96" style="stroke:#A3967B;stroke-width:4"/>
+<text x="14" y="112" text-anchor="middle" class="t-tag" style="fill:#B07300">B</text><text x="35" y="112" text-anchor="middle" class="t-tag">C</text><text x="56" y="112" text-anchor="middle" class="t-tag">E</text>
+<text x="35" y="-8" text-anchor="middle" class="t-small">letras hacia ti</text>
+</g>
+</svg></div></section><section><h2>Conexiones</h2><div class="panel scroll"><table><thead><tr><th>Componente</th><th>Su pin</th><th>Va a</th><th>En el cable</th></tr></thead><tbody><tr><td>TIP120 Q1 → P1</td><td>Base</td><td><span class="pc" style="background:#B07300">GPIO25</span></td><td>1 kΩ + 10 kΩ a GND</td></tr><tr><td>TIP120 Q2 → P2</td><td>Base</td><td><span class="pc" style="background:#B07300">GPIO26</span></td><td>1 kΩ + 10 kΩ a GND</td></tr><tr><td>TIP120 Q3 → P3</td><td>Base</td><td><span class="pc" style="background:#B07300">GPIO27</span></td><td>1 kΩ + 10 kΩ a GND</td></tr><tr><td></td><td>Emisor · Colector</td><td><span class="pc" style="background:#1F2A3A">GND</span> · negro (−) de la bomba</td><td>—</td></tr><tr><td>Cada bomba</td><td>rojo (+)</td><td><span class="pc" style="background:#D23F3F">riel +5 V</span></td><td>1N4007, franja a +5 V</td></tr></tbody></table></div></section><section><h2>Plomería</h2><div class="panel scroll"><svg viewBox="0 0 1000 540" class="esq2" role="img" aria-label="Plomería: tanques, bombas, sensores de flujo y espacio de aire">
+<path d="M40,70 L140,30 L240,70" style="fill:none;stroke:#7A6142;stroke-width:3"/><text x="140" y="22" text-anchor="middle" class="t-small">techo (lluvia)</text>
+<path d="M200,70 L200,120" class="w hose" style="stroke:#5B8AC9"/>
+<rect x="140" y="187.5" width="130" height="82.5" style="fill:#5B8AC9;opacity:.35"/><path d="M140,120 L140,270 L270,270 L270,120" style="fill:none;stroke:#1F2A3A;stroke-width:2"/><text x="205.0" y="290" text-anchor="middle" class="t-comp">T2 · Rain</text><text x="205.0" y="306" text-anchor="middle" class="t-small">lluvia del techo</text>
+<circle cx="175" cy="250" r="14" style="fill:#fff;stroke:#B07300;stroke-width:1.8"/><text x="175" y="254" text-anchor="middle" class="t-tag" style="fill:#B07300">P1</text>
+<path d="M175,236 L175,90 L330,90 L330,100" class="w hose" style="stroke:#5B8AC9"/>
+<rect x="300" y="100" width="60" height="50" rx="6" style="fill:#F3EDE3;stroke:#7A6142;stroke-width:1.6"/><text x="330" y="129" text-anchor="middle" class="t-tag" style="fill:#7A6142">FILTRO</text>
+<path d="M330,150 L330,160 L400,160 L400,186" class="w hose" style="stroke:#5B8A1A"/>
+<rect x="380" y="215.0" width="130" height="105.0" style="fill:#5B8A1A;opacity:.35"/><path d="M380,170 L380,320 L510,320 L510,170" style="fill:none;stroke:#1F2A3A;stroke-width:2"/><text x="445.0" y="340" text-anchor="middle" class="t-comp">T3 · Filtered</text><text x="445.0" y="356" text-anchor="middle" class="t-small">pH · turbidez SIM</text>
+<circle cx="480" cy="300" r="14" style="fill:#fff;stroke:#B07300;stroke-width:1.8"/><text x="480" y="304" text-anchor="middle" class="t-tag" style="fill:#B07300">P2</text>
+<path d="M480,286 L480,80 L640,80 L640,150" class="w hose" style="stroke:#5B8A1A"/>
+<rect x="620" y="129" width="40" height="22" rx="5" style="fill:#EEF3CC;stroke:#5B8A1A;stroke-width:1.6"/><text x="640" y="144" text-anchor="middle" class="t-tag" style="fill:#5B8A1A">F1</text>
+<path d="M640,151 L640,196" class="w hose" style="stroke:#5B8A1A"/>
+<circle cx="560" cy="80" r="4.5" style="fill:#fff;stroke:#5B8A1A;stroke-width:2"/>
+<text x="580" y="104" text-anchor="middle" class="t-small" style="font-size:10px">agujeritos antisifón</text>
+<rect x="20" y="370.0" width="130" height="120.0" style="fill:#2961B1;opacity:.35"/><path d="M20,340 L20,490 L150,490 L150,340" style="fill:none;stroke:#1F2A3A;stroke-width:2"/><text x="85.0" y="510" text-anchor="middle" class="t-comp">T1 · Service</text><text x="85.0" y="526" text-anchor="middle" class="t-small">red + flotador · pH · turbidez SIM</text>
+<path d="M6,380 L20,380" class="w hose" style="stroke:#2961B1"/><text x="6" y="372" class="t-small" style="font-size:10px">red</text>
+<circle cx="55" cy="470" r="14" style="fill:#fff;stroke:#B07300;stroke-width:1.8"/><text x="55" y="474" text-anchor="middle" class="t-tag" style="fill:#B07300">P3</text>
+<path d="M55,456 L55,322 L285,322 L285,60 L700,60 L700,150" class="w hose" style="stroke:#2961B1"/>
+<rect x="680" y="129" width="40" height="22" rx="5" style="fill:#EEF3CC;stroke:#5B8A1A;stroke-width:1.6"/><text x="700" y="144" text-anchor="middle" class="t-tag" style="fill:#5B8A1A">F2</text>
+<path d="M700,151 L700,196" class="w hose" style="stroke:#2961B1"/>
+<circle cx="600" cy="60" r="4.5" style="fill:#fff;stroke:#2961B1;stroke-width:2"/>
+<line x1="610" y1="196" x2="730" y2="196" style="stroke:#7A6142;stroke-width:5;stroke-linecap:round"/><text x="740" y="200" class="t-small">soporte + cinchos</text>
+<path d="M640,196 L640,214" style="stroke:#5B8A1A;stroke-width:6"/><path d="M700,196 L700,214" style="stroke:#2961B1;stroke-width:6"/>
+<text x="616" y="232" text-anchor="end" class="t-small">tubos rígidos</text>
+<line x1="745" y1="214" x2="745" y2="238" style="stroke:#857C6A"/><line x1="740" y1="214" x2="750" y2="214" style="stroke:#857C6A"/><line x1="740" y1="238" x2="750" y2="238" style="stroke:#857C6A"/>
+<text x="756" y="230" class="t-tag" style="fill:#B07300">≈ 2 cm de aire</text>
+<path d="M600,238 L740,238 L686,290 L686,330 L654,330 L654,290 Z" style="fill:#fff;stroke:#1F2A3A;stroke-width:2"/>
+<text x="670" y="256" text-anchor="middle" class="t-small">embudo</text>
+<path d="M670,330 L670,380" class="w hose" style="stroke:#1F2A3A"/>
+<rect x="620" y="380" width="100" height="44" rx="8" style="fill:#F0E9F8;stroke:#7B4FB0;stroke-width:1.6"/>
+<text x="670" y="400" text-anchor="middle" class="t-comp">Llave jardín</text><text x="670" y="416" text-anchor="middle" class="t-small">táctil · REAL</text>
+<text x="780" y="300" class="t-small">Los tubos nunca tocan el agua</text>
+<text x="780" y="316" class="t-small">del embudo: el agua no puede</text>
+<text x="780" y="332" class="t-small">regresar por la bomba apagada</text>
+<text x="780" y="348" class="t-small">ni mezclar lluvia con servicio.</text>
+<text x="780" y="376" class="t-small" style="fill:#5B8A1A">verde = ruta de lluvia filtrada (P2)</text>
+<text x="780" y="392" class="t-small" style="fill:#2961B1">azul = ruta de servicio (P3)</text>
+</svg></div></section>
+<section class="grid2">
+  <div class="panel"><h2>Subir el programa</h2><ol><li>Abre <code>05_rele_bombas.ino</code> (en esta misma carpeta) con Arduino IDE.</li>
+<li>Elige la placa <b>ESP32 Dev Module</b> y el puerto <b>COM</b> que aparece al conectar el ESP32 (COM3, COM5…). Si no aparece, instala el driver CP210x o CH340 y usa un cable USB de datos.</li>
+<li>Dale a <b>Subir</b>. Si se queda en "Connecting…", mantén presionado el botón <b>BOOT</b> hasta que empiece a subir.</li>
+<li>Cuando diga "Done uploading", abre el <b>Monitor Serie</b> a <b>115200 baudios</b>.</li></ol></div>
+  <div class="panel"><h2>Lo que debes ver</h2><pre>=== Prueba 05 · Bombas con TIP120 ===
+1/2/3 = prender/apagar P1/P2/P3 · 0 = todo apagado · c = ciclo 2 s cada una
+P1 · Filter (T2→T3) -> ENCENDIDA
+P1 · Filter (T2→T3) -> apagada</pre></div>
+</section>
+<section class="panel"><h2>Cómo probarlo</h2><ol><li>Monitor Serie con <b>Nueva línea</b>. Escribe 1, 2, 3: prende su LED o su bomba.</li><li>Con las bombas en el agua revisa cada ruta: P1 T2→filtro→T3, P2 T3→llave del jardín, P3 T1→llave del jardín.</li><li>Prueba 2 y luego 3: la prueba no deja prender P2 y P3 juntas.</li><li>Mide cuánto tarda en llenar 0.5 L y calcula el caudal real (L/min). Pásalo a <code>CAUDAL_BOMBA_LMIN</code> en <code>servidor/config.py</code>.</li></ol></section>
+<section class="warn"><h3>Si algo falla</h3><ul><li><b>La bomba no prende:</b> revisa B · C · E del TIP120 (letras hacia ti), la resistencia de 1 kΩ y el GND común.</li><li><b>La bomba prende sola al arrancar:</b> falta la resistencia de 10 kΩ de base a GND.</li><li><b>El ESP32 se reinicia al prender una bomba:</b> pon el capacitor entre +5 V y GND y revisa el diodo.</li><li><b>La bomba zumba pero no saca agua:</b> tiene aire. Sumérgela completa e inclínala.</li></ul></section>
+</div></body></html>

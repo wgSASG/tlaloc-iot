@@ -1,0 +1,80 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tlaloc · Prueba 03b</title><style>
+:root{--brand:#2961B1;--ink:#1F2A3A;--ink2:#4B5160;--mut:#857C6A;--line:#E3DACA;--line2:#F0EBE0;--pg:#FAF7F0;--warn-s:#FDF2DC;--ok-s:#EEF3CC;--bad-s:#FCE6E6;--lime:#C7D42B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font:15px/1.55 "Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:30px}
+.k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:4px 0 6px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:80ch}
+.lead{color:var(--ink2);font-size:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.scroll{overflow-x:auto}
+.esq{display:block;width:100%;min-width:900px;height:auto}
+.esq2{display:block;width:100%;min-width:760px;height:auto}
+.det{display:block;width:100%;max-width:380px}
+.board{fill:#1F2A3A}.chip{fill:#3A4556}.usb{fill:#A3967B}
+.comp{stroke-width:1.6}
+.pin{fill:#fff;stroke:#A3967B;stroke-width:1.5}
+.pin.p-niv{fill:#2961B1;stroke:#2961B1}.pin.p-cal{fill:#7A6142;stroke:#7A6142}.pin.p-flu{fill:#5B8A1A;stroke:#5B8A1A}
+.pin.p-tip{fill:#B07300;stroke:#B07300}.pin.p-tac{fill:#7B4FB0;stroke:#7B4FB0}.pin.p-led{fill:#0E8A7E;stroke:#0E8A7E}
+.pin.p-v5{fill:#D23F3F;stroke:#D23F3F}.pin.p-v3{fill:#E07B00;stroke:#E07B00}.pin.p-gnd{fill:#1F2A3A;stroke:#fff}
+.pin.p-evit{fill:#3A4556;stroke:#6B7380}
+.t-pin{font:11.5px ui-monospace,Consolas,monospace;fill:#C9CED6}
+.t-pin.p-niv,.t-pin.p-cal,.t-pin.p-flu,.t-pin.p-tip,.t-pin.p-tac,.t-pin.p-led,.t-pin.p-v5,.t-pin.p-v3,.t-pin.p-gnd{fill:#fff;font-weight:700}
+.t-pin.p-evit{fill:#6B7380}
+.t-board{font:700 16px "Segoe UI",Arial;fill:var(--ink)}
+.t-chip{font:700 15px "Segoe UI",Arial;fill:#C9CED6}
+.t-comp{font:700 13px "Segoe UI",Arial;fill:var(--ink)}
+.t-small{font:11.5px "Segoe UI",Arial;fill:var(--mut)}
+.t-spin{font:11.5px ui-monospace,Consolas,monospace;fill:var(--ink2)}
+.t-tag{font:700 10.5px "Segoe UI",Arial;fill:var(--ink)}
+.t-div{font:700 10.5px ui-monospace,Consolas,monospace;fill:var(--ink)}
+.w{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.w.thin{stroke-width:1.4}.w.hose{stroke-width:5;opacity:.8}
+.divbox{fill:#fff;stroke-width:1.5}
+.gsym{stroke:#1F2A3A;stroke-width:1.4}
+.zig{fill:none;stroke:#7A6142;stroke-width:2}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-top:10px;color:var(--ink2)}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:18px;height:4px;border-radius:2px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+code,.pc{font:13px ui-monospace,Consolas,monospace}
+.pc{display:inline-block;padding:1px 7px;border-radius:6px;color:#fff;font-weight:700;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.warn{background:var(--warn-s);border-radius:10px;padding:12px 14px;color:#6E4A00}
+.ok{background:var(--ok-s);border-radius:10px;padding:12px 14px}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:6px;max-width:85ch}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:12.5px/1.6 ui-monospace,Consolas,monospace;background:#1F2A3A;color:#E6EFFA;border-radius:10px}
+a{color:var(--brand)}
+.pasos a{font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.panel{padding:14px}}
+@media print{.scroll{overflow:visible}.esq,.esq2{min-width:0}section{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<header><a href="../../conexiones/conexiones_tlaloc.html">← Todas las conexiones</a><div class="k" style="margin-top:10px">Prueba 03b</div>
+<h1>Potenciómetros · turbidez simulada T3 y T1</h1><p class="lead">No usamos sensor de turbidez real. Dos potenciómetros representan la turbidez de T3 (lluvia filtrada) y de T1 (servicio): de 0 a 20 NTU. En la web salen como SIMULATED.</p><p><b>Necesitas:</b> 2 potenciómetros de 10 kΩ · 6 jumpers</p></header>
+<section><div class="panel scroll"><svg viewBox="0 0 1300 790" class="esq" role="img" aria-label="Potenciómetros · turbidez simulada T3 y T1"><text x="760.0" y="106" class="t-board" text-anchor="middle">ESP32 DevKit V1</text><text x="760.0" y="124" class="t-small" text-anchor="middle">30 pines · vista de frente</text><rect x="660" y="140" width="200" height="580" rx="10" class="board"/><rect x="715" y="340" width="90" height="120" rx="4" class="chip"/><text x="760" y="405" class="t-chip" text-anchor="middle">ESP32</text><rect x="735" y="716" width="50" height="22" rx="3" class="usb"/><text x="760" y="756" class="t-small" text-anchor="middle">USB → computadora</text><circle cx="660" cy="180" r="5" class="pin p-evit"/><text x="674" y="184" text-anchor="start" class="t-pin pin p-evit">EN</text><circle cx="660" cy="216" r="5" class="pin p-v3"/><text x="674" y="220" text-anchor="start" class="t-pin pin p-v3">VP · 36</text><circle cx="660" cy="252" r="5" class="pin p-v3"/><text x="674" y="256" text-anchor="start" class="t-pin pin p-v3">VN · 39</text><circle cx="660" cy="288" r="5" class="pin"/><text x="674" y="292" text-anchor="start" class="t-pin pin">D34</text><circle cx="660" cy="324" r="5" class="pin"/><text x="674" y="328" text-anchor="start" class="t-pin pin">D35</text><circle cx="660" cy="360" r="5" class="pin"/><text x="674" y="364" text-anchor="start" class="t-pin pin">D32</text><circle cx="660" cy="396" r="5" class="pin"/><text x="674" y="400" text-anchor="start" class="t-pin pin">D33</text><circle cx="660" cy="432" r="5" class="pin"/><text x="674" y="436" text-anchor="start" class="t-pin pin">D25</text><circle cx="660" cy="468" r="5" class="pin"/><text x="674" y="472" text-anchor="start" class="t-pin pin">D26</text><circle cx="660" cy="504" r="5" class="pin"/><text x="674" y="508" text-anchor="start" class="t-pin pin">D27</text><circle cx="660" cy="540" r="5" class="pin"/><text x="674" y="544" text-anchor="start" class="t-pin pin">D14</text><circle cx="660" cy="576" r="5" class="pin p-evit"/><text x="674" y="580" text-anchor="start" class="t-pin pin p-evit">D12</text><circle cx="660" cy="612" r="5" class="pin"/><text x="674" y="616" text-anchor="start" class="t-pin pin">D13</text><circle cx="660" cy="648" r="5" class="pin p-gnd"/><text x="674" y="652" text-anchor="start" class="t-pin pin p-gnd">GND</text><circle cx="660" cy="684" r="5" class="pin"/><text x="674" y="688" text-anchor="start" class="t-pin pin">VIN</text><circle cx="860" cy="180" r="5" class="pin"/><text x="846" y="184" text-anchor="end" class="t-pin pin">D23</text><circle cx="860" cy="216" r="5" class="pin"/><text x="846" y="220" text-anchor="end" class="t-pin pin">D22</text><circle cx="860" cy="252" r="5" class="pin p-evit"/><text x="846" y="256" text-anchor="end" class="t-pin pin p-evit">TX0</text><circle cx="860" cy="288" r="5" class="pin p-evit"/><text x="846" y="292" text-anchor="end" class="t-pin pin p-evit">RX0</text><circle cx="860" cy="324" r="5" class="pin"/><text x="846" y="328" text-anchor="end" class="t-pin pin">D21</text><circle cx="860" cy="360" r="5" class="pin"/><text x="846" y="364" text-anchor="end" class="t-pin pin">D19</text><circle cx="860" cy="396" r="5" class="pin"/><text x="846" y="400" text-anchor="end" class="t-pin pin">D18</text><circle cx="860" cy="432" r="5" class="pin p-evit"/><text x="846" y="436" text-anchor="end" class="t-pin pin p-evit">D5</text><circle cx="860" cy="468" r="5" class="pin"/><text x="846" y="472" text-anchor="end" class="t-pin pin">TX2 · 17</text><circle cx="860" cy="504" r="5" class="pin"/><text x="846" y="508" text-anchor="end" class="t-pin pin">RX2 · 16</text><circle cx="860" cy="540" r="5" class="pin"/><text x="846" y="544" text-anchor="end" class="t-pin pin">D4</text><circle cx="860" cy="576" r="5" class="pin p-evit"/><text x="846" y="580" text-anchor="end" class="t-pin pin p-evit">D2</text><circle cx="860" cy="612" r="5" class="pin p-evit"/><text x="846" y="616" text-anchor="end" class="t-pin pin p-evit">D15</text><circle cx="860" cy="648" r="5" class="pin p-gnd"/><text x="846" y="652" text-anchor="end" class="t-pin pin p-gnd">GND</text><circle cx="860" cy="684" r="5" class="pin p-v3"/><text x="846" y="688" text-anchor="end" class="t-pin pin p-v3">3V3</text><rect x="270" y="20" width="200" height="84" rx="9" class="comp" style="fill:#FDEEDD;stroke:#E07B00"/><text x="282" y="42" text-anchor="start" class="t-comp">Potenciómetro 10 kΩ · T3</text><text x="282" y="59" text-anchor="start" class="t-small">turbidez T3 SIMULADA · sin divisor</text><text x="282" y="94" text-anchor="start" class="t-spin">patas: 3V3 · GND</text><line x1="270" y1="85" x2="254" y2="85" class="w" style="stroke:#E07B00"/><line x1="270" y1="95" x2="254" y2="95" class="w" style="stroke:#1F2A3A"/><text x="250" y="89" text-anchor="end" class="t-tag" style="fill:#E07B00">3V3</text><text x="250" y="102" text-anchor="end" class="t-tag" style="fill:#1F2A3A">GND</text><path d="M470,76 L645,76 L645,216 L660,216" class="w" style="stroke:#E07B00"/><circle cx="470" cy="76" r="4" style="fill:#E07B00"/><text x="460" y="80" text-anchor="end" class="t-spin">centro</text><rect x="270" y="112" width="200" height="84" rx="9" class="comp" style="fill:#FDEEDD;stroke:#E07B00"/><text x="282" y="134" text-anchor="start" class="t-comp">Potenciómetro 10 kΩ · T1</text><text x="282" y="151" text-anchor="start" class="t-small">turbidez T1 SIMULADA · sin divisor</text><text x="282" y="186" text-anchor="start" class="t-spin">patas: 3V3 · GND</text><line x1="270" y1="177" x2="254" y2="177" class="w" style="stroke:#E07B00"/><line x1="270" y1="187" x2="254" y2="187" class="w" style="stroke:#1F2A3A"/><text x="250" y="181" text-anchor="end" class="t-tag" style="fill:#E07B00">3V3</text><text x="250" y="194" text-anchor="end" class="t-tag" style="fill:#1F2A3A">GND</text><path d="M470,168 L630,168 L630,252 L660,252" class="w" style="stroke:#E07B00"/><circle cx="470" cy="168" r="4" style="fill:#E07B00"/><text x="460" y="172" text-anchor="end" class="t-spin">centro</text></svg></div><div class="leg"><span><i style="background:#2961B1"></i>Nivel HC-SR04</span><span><i style="background:#7A6142"></i>pH / turbidez</span><span><i style="background:#E07B00"></i>Potenciómetro (3.3 V)</span><span><i style="background:#5B8A1A"></i>Flujo YF-S401</span><span><i style="background:#B07300"></i>Bombas TIP120</span><span><i style="background:#7B4FB0"></i>Llave táctil</span><span><i style="background:#0E8A7E"></i>LEDs</span><span><i style="background:#D23F3F"></i>+5 V</span><span><i style="background:#1F2A3A"></i>GND</span><span><i style="background:#3A4556"></i>Pines a evitar (arranque / USB)</span></div></section><section><h2>Detalle del circuito</h2><div class="panel"><svg viewBox="0 0 380 220" class="det" role="img" aria-label="Conexión del potenciómetro">
+<circle cx="190" cy="80" r="44" style="fill:#fff;stroke:#E07B00;stroke-width:1.8"/>
+<line x1="190" y1="80" x2="214" y2="50" style="stroke:#E07B00;stroke-width:3"/><text x="190" y="150" text-anchor="middle" class="t-comp">10 kΩ</text>
+<line x1="150" y1="118" x2="150" y2="160" class="w" style="stroke:#E07B00"/><line x1="190" y1="124" x2="190" y2="160" class="w" style="stroke:#7A6142"/>
+<line x1="230" y1="118" x2="230" y2="160" class="w" style="stroke:#1F2A3A"/>
+<text x="150" y="178" text-anchor="middle" class="t-tag" style="fill:#E07B00">3V3</text>
+<text x="190" y="194" text-anchor="middle" class="t-tag" style="fill:#7A6142">T3 → VP · 36 · T1 → VN · 39</text>
+<text x="230" y="178" text-anchor="middle" class="t-tag">GND</text>
+<text x="20" y="20" class="t-small">Uno por tanque, los dos iguales.</text>
+<text x="20" y="214" class="t-small" style="fill:#E07B00">Al pin 3V3 del ESP32, NUNCA a 5 V. Sin divisor.</text>
+</svg></div></section><section><h2>Conexiones</h2><div class="panel scroll"><table><thead><tr><th>Componente</th><th>Su pin</th><th>Va a</th><th>En el cable</th></tr></thead><tbody><tr><td>Potenciómetro 10 kΩ · turbidez T3 (simulada)</td><td>centro</td><td><span class="pc" style="background:#E07B00">GPIO36 (VP)</span></td><td>— (va a 3.3 V)</td></tr><tr><td></td><td>extremos</td><td><span class="pc" style="background:#E07B00">3V3</span> <span class="pc" style="background:#1F2A3A">GND</span></td><td>—</td></tr><tr><td>Potenciómetro 10 kΩ · turbidez T1 (simulada)</td><td>centro</td><td><span class="pc" style="background:#E07B00">GPIO39 (VN)</span></td><td>— (va a 3.3 V)</td></tr><tr><td></td><td>extremos</td><td><span class="pc" style="background:#E07B00">3V3</span> <span class="pc" style="background:#1F2A3A">GND</span></td><td>—</td></tr></tbody></table></div></section>
+<section class="grid2">
+  <div class="panel"><h2>Subir el programa</h2><ol><li>Abre <code>03b_potenciometro.ino</code> (en esta misma carpeta) con Arduino IDE.</li>
+<li>Elige la placa <b>ESP32 Dev Module</b> y el puerto <b>COM</b> que aparece al conectar el ESP32 (COM3, COM5…). Si no aparece, instala el driver CP210x o CH340 y usa un cable USB de datos.</li>
+<li>Dale a <b>Subir</b>. Si se queda en "Connecting…", mantén presionado el botón <b>BOOT</b> hasta que empiece a subir.</li>
+<li>Cuando diga "Done uploading", abre el <b>Monitor Serie</b> a <b>115200 baudios</b>.</li></ol></div>
+  <div class="panel"><h2>Lo que debes ver</h2><pre>=== Prueba 03b · Potenciómetros (turbidez simulada T3 y T1) ===
+T3 0.53 V ·  3.2 NTU        |   T1 0.25 V ·  1.5 NTU
+T3 1.65 V · 10.0 NTU (Out)  |   T1 0.25 V ·  1.5 NTU</pre></div>
+</section>
+<section class="panel"><h2>Cómo probarlo</h2><ol><li>Cada potenciómetro: patas de los lados a <b>3V3</b> y <b>GND</b> del ESP32. La del centro del de T3 a <b>GPIO36 (VP)</b> y la del de T1 a <b>GPIO39 (VN)</b>.</li><li>Gira cada uno de un extremo al otro: debe ir de 0.0 a 20.0 NTU. Si va al revés, intercambia las patas de los lados.</li><li>En la demo: T3 abajo de 5 NTU = el lote cumple y se usa lluvia (P2); arriba de 5 = Out, P2 se bloquea y sale agua de servicio (P3).</li><li>Cuando funcione, pon <code>USAR_TURBIDEZ_T3_SIM = true</code> y <code>USAR_TURBIDEZ_T1_SIM = true</code> en el firmware.</li></ol></section>
+<section class="warn"><h3>Si algo falla</h3><ul><li><b>Siempre 0 o siempre 20:</b> la pata del centro no está en su GPIO, o falta 3V3 / GND.</li><li><b>Mover uno cambia los dos:</b> los dos centros quedaron en la misma fila de la protoboard.</li><li><b>Nunca los conectes a 5 V:</b> GPIO36 y GPIO39 no tienen divisor y se dañarían.</li></ul></section>
+</div></body></html>

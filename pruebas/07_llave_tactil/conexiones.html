@@ -1,0 +1,82 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tlaloc · Prueba 07</title><style>
+:root{--brand:#2961B1;--ink:#1F2A3A;--ink2:#4B5160;--mut:#857C6A;--line:#E3DACA;--line2:#F0EBE0;--pg:#FAF7F0;--warn-s:#FDF2DC;--ok-s:#EEF3CC;--bad-s:#FCE6E6;--lime:#C7D42B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font:15px/1.55 "Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:30px}
+.k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:4px 0 6px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:80ch}
+.lead{color:var(--ink2);font-size:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.scroll{overflow-x:auto}
+.esq{display:block;width:100%;min-width:900px;height:auto}
+.esq2{display:block;width:100%;min-width:760px;height:auto}
+.det{display:block;width:100%;max-width:380px}
+.board{fill:#1F2A3A}.chip{fill:#3A4556}.usb{fill:#A3967B}
+.comp{stroke-width:1.6}
+.pin{fill:#fff;stroke:#A3967B;stroke-width:1.5}
+.pin.p-niv{fill:#2961B1;stroke:#2961B1}.pin.p-cal{fill:#7A6142;stroke:#7A6142}.pin.p-flu{fill:#5B8A1A;stroke:#5B8A1A}
+.pin.p-tip{fill:#B07300;stroke:#B07300}.pin.p-tac{fill:#7B4FB0;stroke:#7B4FB0}.pin.p-led{fill:#0E8A7E;stroke:#0E8A7E}
+.pin.p-v5{fill:#D23F3F;stroke:#D23F3F}.pin.p-v3{fill:#E07B00;stroke:#E07B00}.pin.p-gnd{fill:#1F2A3A;stroke:#fff}
+.pin.p-evit{fill:#3A4556;stroke:#6B7380}
+.t-pin{font:11.5px ui-monospace,Consolas,monospace;fill:#C9CED6}
+.t-pin.p-niv,.t-pin.p-cal,.t-pin.p-flu,.t-pin.p-tip,.t-pin.p-tac,.t-pin.p-led,.t-pin.p-v5,.t-pin.p-v3,.t-pin.p-gnd{fill:#fff;font-weight:700}
+.t-pin.p-evit{fill:#6B7380}
+.t-board{font:700 16px "Segoe UI",Arial;fill:var(--ink)}
+.t-chip{font:700 15px "Segoe UI",Arial;fill:#C9CED6}
+.t-comp{font:700 13px "Segoe UI",Arial;fill:var(--ink)}
+.t-small{font:11.5px "Segoe UI",Arial;fill:var(--mut)}
+.t-spin{font:11.5px ui-monospace,Consolas,monospace;fill:var(--ink2)}
+.t-tag{font:700 10.5px "Segoe UI",Arial;fill:var(--ink)}
+.t-div{font:700 10.5px ui-monospace,Consolas,monospace;fill:var(--ink)}
+.w{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.w.thin{stroke-width:1.4}.w.hose{stroke-width:5;opacity:.8}
+.divbox{fill:#fff;stroke-width:1.5}
+.gsym{stroke:#1F2A3A;stroke-width:1.4}
+.zig{fill:none;stroke:#7A6142;stroke-width:2}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-top:10px;color:var(--ink2)}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:18px;height:4px;border-radius:2px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+code,.pc{font:13px ui-monospace,Consolas,monospace}
+.pc{display:inline-block;padding:1px 7px;border-radius:6px;color:#fff;font-weight:700;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.warn{background:var(--warn-s);border-radius:10px;padding:12px 14px;color:#6E4A00}
+.ok{background:var(--ok-s);border-radius:10px;padding:12px 14px}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:6px;max-width:85ch}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:12.5px/1.6 ui-monospace,Consolas,monospace;background:#1F2A3A;color:#E6EFFA;border-radius:10px}
+a{color:var(--brand)}
+.pasos a{font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.panel{padding:14px}}
+@media print{.scroll{overflow:visible}.esq,.esq2{min-width:0}section{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<header><a href="../../conexiones/conexiones_tlaloc.html">← Todas las conexiones</a><div class="k" style="margin-top:10px">Prueba 07</div>
+<h1>Llave táctil del jardín</h1><p class="lead">Un cable de GPIO32 al aluminio de la llave. Esta prueba mide el valor en reposo y te ayuda a calibrar el umbral del toque.</p><p><b>Necesitas:</b> 1 jumper (o cable) de menos de 30 cm · papel aluminio · cinta transparente</p></header>
+<section><div class="panel scroll"><svg viewBox="0 0 1300 790" class="esq" role="img" aria-label="Llave táctil del jardín"><text x="760.0" y="106" class="t-board" text-anchor="middle">ESP32 DevKit V1</text><text x="760.0" y="124" class="t-small" text-anchor="middle">30 pines · vista de frente</text><rect x="660" y="140" width="200" height="580" rx="10" class="board"/><rect x="715" y="340" width="90" height="120" rx="4" class="chip"/><text x="760" y="405" class="t-chip" text-anchor="middle">ESP32</text><rect x="735" y="716" width="50" height="22" rx="3" class="usb"/><text x="760" y="756" class="t-small" text-anchor="middle">USB → computadora</text><circle cx="660" cy="180" r="5" class="pin p-evit"/><text x="674" y="184" text-anchor="start" class="t-pin pin p-evit">EN</text><circle cx="660" cy="216" r="5" class="pin"/><text x="674" y="220" text-anchor="start" class="t-pin pin">VP · 36</text><circle cx="660" cy="252" r="5" class="pin"/><text x="674" y="256" text-anchor="start" class="t-pin pin">VN · 39</text><circle cx="660" cy="288" r="5" class="pin"/><text x="674" y="292" text-anchor="start" class="t-pin pin">D34</text><circle cx="660" cy="324" r="5" class="pin"/><text x="674" y="328" text-anchor="start" class="t-pin pin">D35</text><circle cx="660" cy="360" r="5" class="pin p-tac"/><text x="674" y="364" text-anchor="start" class="t-pin pin p-tac">D32</text><circle cx="660" cy="396" r="5" class="pin"/><text x="674" y="400" text-anchor="start" class="t-pin pin">D33</text><circle cx="660" cy="432" r="5" class="pin"/><text x="674" y="436" text-anchor="start" class="t-pin pin">D25</text><circle cx="660" cy="468" r="5" class="pin"/><text x="674" y="472" text-anchor="start" class="t-pin pin">D26</text><circle cx="660" cy="504" r="5" class="pin"/><text x="674" y="508" text-anchor="start" class="t-pin pin">D27</text><circle cx="660" cy="540" r="5" class="pin"/><text x="674" y="544" text-anchor="start" class="t-pin pin">D14</text><circle cx="660" cy="576" r="5" class="pin p-evit"/><text x="674" y="580" text-anchor="start" class="t-pin pin p-evit">D12</text><circle cx="660" cy="612" r="5" class="pin"/><text x="674" y="616" text-anchor="start" class="t-pin pin">D13</text><circle cx="660" cy="648" r="5" class="pin"/><text x="674" y="652" text-anchor="start" class="t-pin pin">GND</text><circle cx="660" cy="684" r="5" class="pin"/><text x="674" y="688" text-anchor="start" class="t-pin pin">VIN</text><circle cx="860" cy="180" r="5" class="pin"/><text x="846" y="184" text-anchor="end" class="t-pin pin">D23</text><circle cx="860" cy="216" r="5" class="pin"/><text x="846" y="220" text-anchor="end" class="t-pin pin">D22</text><circle cx="860" cy="252" r="5" class="pin p-evit"/><text x="846" y="256" text-anchor="end" class="t-pin pin p-evit">TX0</text><circle cx="860" cy="288" r="5" class="pin p-evit"/><text x="846" y="292" text-anchor="end" class="t-pin pin p-evit">RX0</text><circle cx="860" cy="324" r="5" class="pin"/><text x="846" y="328" text-anchor="end" class="t-pin pin">D21</text><circle cx="860" cy="360" r="5" class="pin"/><text x="846" y="364" text-anchor="end" class="t-pin pin">D19</text><circle cx="860" cy="396" r="5" class="pin"/><text x="846" y="400" text-anchor="end" class="t-pin pin">D18</text><circle cx="860" cy="432" r="5" class="pin p-evit"/><text x="846" y="436" text-anchor="end" class="t-pin pin p-evit">D5</text><circle cx="860" cy="468" r="5" class="pin"/><text x="846" y="472" text-anchor="end" class="t-pin pin">TX2 · 17</text><circle cx="860" cy="504" r="5" class="pin"/><text x="846" y="508" text-anchor="end" class="t-pin pin">RX2 · 16</text><circle cx="860" cy="540" r="5" class="pin"/><text x="846" y="544" text-anchor="end" class="t-pin pin">D4</text><circle cx="860" cy="576" r="5" class="pin p-evit"/><text x="846" y="580" text-anchor="end" class="t-pin pin p-evit">D2</text><circle cx="860" cy="612" r="5" class="pin p-evit"/><text x="846" y="616" text-anchor="end" class="t-pin pin p-evit">D15</text><circle cx="860" cy="648" r="5" class="pin"/><text x="846" y="652" text-anchor="end" class="t-pin pin">GND</text><circle cx="860" cy="684" r="5" class="pin"/><text x="846" y="688" text-anchor="end" class="t-pin pin">3V3</text><rect x="270" y="420" width="200" height="84" rx="9" class="comp" style="fill:#F0E9F8;stroke:#7B4FB0"/><text x="282" y="442" text-anchor="start" class="t-comp">Llave táctil (jardín)</text><text x="282" y="459" text-anchor="start" class="t-small">aluminio + cinta · cable < 30 cm</text><path d="M470,486 L574,486 L574,360 L660,360" class="w" style="stroke:#7B4FB0"/><circle cx="470" cy="486" r="4" style="fill:#7B4FB0"/><text x="460" y="490" text-anchor="end" class="t-spin">cable</text></svg></div><div class="leg"><span><i style="background:#2961B1"></i>Nivel HC-SR04</span><span><i style="background:#7A6142"></i>pH / turbidez</span><span><i style="background:#E07B00"></i>Potenciómetro (3.3 V)</span><span><i style="background:#5B8A1A"></i>Flujo YF-S401</span><span><i style="background:#B07300"></i>Bombas TIP120</span><span><i style="background:#7B4FB0"></i>Llave táctil</span><span><i style="background:#0E8A7E"></i>LEDs</span><span><i style="background:#D23F3F"></i>+5 V</span><span><i style="background:#1F2A3A"></i>GND</span><span><i style="background:#3A4556"></i>Pines a evitar (arranque / USB)</span></div></section><section><h2>Detalle del circuito</h2><div class="panel"><svg viewBox="0 0 380 220" class="det" role="img" aria-label="Conexión de la llave táctil">
+<rect x="20" y="90" width="80" height="40" rx="8" class="board"/><text x="60" y="115" text-anchor="middle" class="t-chip" style="font-size:13px">GPIO32</text>
+<path d="M100,110 C150,110 160,60 210,60" class="w" style="stroke:#7B4FB0"/>
+<text x="120" y="150" class="t-small">un solo cable, &lt; 30 cm,</text><text x="120" y="166" class="t-small">lejos de los de las bombas</text>
+<rect x="210" y="40" width="130" height="40" rx="6" style="fill:#D8DDE3;stroke:#8A939E;stroke-width:1.5"/>
+<text x="275" y="64" text-anchor="middle" class="t-comp">aluminio</text>
+<rect x="204" y="34" width="142" height="52" rx="8" style="fill:none;stroke:#7B4FB0;stroke-dasharray:4 3"/>
+<text x="275" y="104" text-anchor="middle" class="t-small">pegado en la llave del jardín,</text>
+<text x="275" y="120" text-anchor="middle" class="t-small">cubierto con cinta transparente</text>
+<text x="20" y="200" class="t-small">Sin resistencia ni GND: el ESP32 mide el cambio cuando lo tocas.</text>
+</svg></div></section><section><h2>Conexiones</h2><div class="panel scroll"><table><thead><tr><th>Componente</th><th>Su pin</th><th>Va a</th><th>En el cable</th></tr></thead><tbody><tr><td>Llave táctil del jardín</td><td>cable al aluminio</td><td><span class="pc" style="background:#7B4FB0">GPIO32</span></td><td>— (nada más)</td></tr></tbody></table></div></section>
+<section class="grid2">
+  <div class="panel"><h2>Subir el programa</h2><ol><li>Abre <code>07_llave_tactil.ino</code> (en esta misma carpeta) con Arduino IDE.</li>
+<li>Elige la placa <b>ESP32 Dev Module</b> y el puerto <b>COM</b> que aparece al conectar el ESP32 (COM3, COM5…). Si no aparece, instala el driver CP210x o CH340 y usa un cable USB de datos.</li>
+<li>Dale a <b>Subir</b>. Si se queda en "Connecting…", mantén presionado el botón <b>BOOT</b> hasta que empiece a subir.</li>
+<li>Cuando diga "Done uploading", abre el <b>Monitor Serie</b> a <b>115200 baudios</b>.</li></ol></div>
+  <div class="panel"><h2>Lo que debes ver</h2><pre>=== Prueba 07 · Llave táctil (GPIO32) ===
+Midiendo base 2 s: NO toques la llave...
+Base = 62 · umbral = 43 (70 %)
+TOQUE -> llave ABIERTA
+TOQUE -> llave CERRADA</pre></div>
+</section>
+<section class="panel"><h2>Cómo probarlo</h2><ol><li>Al arrancar no toques la llave 2 s (mide la base).</li><li>Escribe <b>v</b> para ver los valores: anota el número sin tocar y tocando.</li><li>Toca: debe decir ABIERTA; toca otra vez: CERRADA. Si la dejas abierta, se cierra sola a los 3 min.</li><li>Copia <code>TOQUE_RAZON</code> al firmware y pon <code>USAR_TOQUE = true</code>.</li></ol></section>
+<section class="warn"><h3>Si algo falla</h3><ul><li><b>No detecta el toque:</b> sube <code>TOQUE_RAZON</code> (0.80) o acorta el cable.</li><li><b>Se activa solo:</b> baja <code>TOQUE_RAZON</code> (0.60), aleja el cable de las bombas y escribe <b>b</b> para medir la base otra vez.</li><li><b>Base casi 0:</b> el cable no está en GPIO32.</li></ul></section>
+</div></body></html>

@@ -1,0 +1,107 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tlaloc · Prueba 04</title><style>
+:root{--brand:#2961B1;--ink:#1F2A3A;--ink2:#4B5160;--mut:#857C6A;--line:#E3DACA;--line2:#F0EBE0;--pg:#FAF7F0;--warn-s:#FDF2DC;--ok-s:#EEF3CC;--bad-s:#FCE6E6;--lime:#C7D42B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font:15px/1.55 "Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:30px}
+.k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:4px 0 6px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:80ch}
+.lead{color:var(--ink2);font-size:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.scroll{overflow-x:auto}
+.esq{display:block;width:100%;min-width:900px;height:auto}
+.esq2{display:block;width:100%;min-width:760px;height:auto}
+.det{display:block;width:100%;max-width:380px}
+.board{fill:#1F2A3A}.chip{fill:#3A4556}.usb{fill:#A3967B}
+.comp{stroke-width:1.6}
+.pin{fill:#fff;stroke:#A3967B;stroke-width:1.5}
+.pin.p-niv{fill:#2961B1;stroke:#2961B1}.pin.p-cal{fill:#7A6142;stroke:#7A6142}.pin.p-flu{fill:#5B8A1A;stroke:#5B8A1A}
+.pin.p-tip{fill:#B07300;stroke:#B07300}.pin.p-tac{fill:#7B4FB0;stroke:#7B4FB0}.pin.p-led{fill:#0E8A7E;stroke:#0E8A7E}
+.pin.p-v5{fill:#D23F3F;stroke:#D23F3F}.pin.p-v3{fill:#E07B00;stroke:#E07B00}.pin.p-gnd{fill:#1F2A3A;stroke:#fff}
+.pin.p-evit{fill:#3A4556;stroke:#6B7380}
+.t-pin{font:11.5px ui-monospace,Consolas,monospace;fill:#C9CED6}
+.t-pin.p-niv,.t-pin.p-cal,.t-pin.p-flu,.t-pin.p-tip,.t-pin.p-tac,.t-pin.p-led,.t-pin.p-v5,.t-pin.p-v3,.t-pin.p-gnd{fill:#fff;font-weight:700}
+.t-pin.p-evit{fill:#6B7380}
+.t-board{font:700 16px "Segoe UI",Arial;fill:var(--ink)}
+.t-chip{font:700 15px "Segoe UI",Arial;fill:#C9CED6}
+.t-comp{font:700 13px "Segoe UI",Arial;fill:var(--ink)}
+.t-small{font:11.5px "Segoe UI",Arial;fill:var(--mut)}
+.t-spin{font:11.5px ui-monospace,Consolas,monospace;fill:var(--ink2)}
+.t-tag{font:700 10.5px "Segoe UI",Arial;fill:var(--ink)}
+.t-div{font:700 10.5px ui-monospace,Consolas,monospace;fill:var(--ink)}
+.w{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.w.thin{stroke-width:1.4}.w.hose{stroke-width:5;opacity:.8}
+.divbox{fill:#fff;stroke-width:1.5}
+.gsym{stroke:#1F2A3A;stroke-width:1.4}
+.zig{fill:none;stroke:#7A6142;stroke-width:2}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;margin-top:10px;color:var(--ink2)}
+.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:18px;height:4px;border-radius:2px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+code,.pc{font:13px ui-monospace,Consolas,monospace}
+.pc{display:inline-block;padding:1px 7px;border-radius:6px;color:#fff;font-weight:700;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.warn{background:var(--warn-s);border-radius:10px;padding:12px 14px;color:#6E4A00}
+.ok{background:var(--ok-s);border-radius:10px;padding:12px 14px}
+ol,ul{margin:0;padding-left:22px;display:grid;gap:6px;max-width:85ch}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:12.5px/1.6 ui-monospace,Consolas,monospace;background:#1F2A3A;color:#E6EFFA;border-radius:10px}
+a{color:var(--brand)}
+.pasos a{font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.panel{padding:14px}}
+@media print{.scroll{overflow:visible}.esq,.esq2{min-width:0}section{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<header><a href="../../conexiones/conexiones_tlaloc.html">← Todas las conexiones</a><div class="k" style="margin-top:10px">Prueba 04</div>
+<h1>Sensores de flujo YF-S401 (×2)</h1><p class="lead">Conecta solo los 2 sensores de flujo. F1 va en la caída de T3 (agua de lluvia que da P2) y F2 en la caída de T1 (agua de servicio que da P3).</p><p><b>Necesitas:</b> 2 YF-S401 · 2 resistencias de 10 kΩ · 2 de 20 kΩ · manguera · una botella de 1 L</p></header>
+<section><div class="panel scroll"><svg viewBox="0 0 1300 790" class="esq" role="img" aria-label="Sensores de flujo YF-S401 (×2)"><text x="760.0" y="106" class="t-board" text-anchor="middle">ESP32 DevKit V1</text><text x="760.0" y="124" class="t-small" text-anchor="middle">30 pines · vista de frente</text><rect x="660" y="140" width="200" height="580" rx="10" class="board"/><rect x="715" y="340" width="90" height="120" rx="4" class="chip"/><text x="760" y="405" class="t-chip" text-anchor="middle">ESP32</text><rect x="735" y="716" width="50" height="22" rx="3" class="usb"/><text x="760" y="756" class="t-small" text-anchor="middle">USB → computadora</text><circle cx="660" cy="180" r="5" class="pin p-evit"/><text x="674" y="184" text-anchor="start" class="t-pin pin p-evit">EN</text><circle cx="660" cy="216" r="5" class="pin"/><text x="674" y="220" text-anchor="start" class="t-pin pin">VP · 36</text><circle cx="660" cy="252" r="5" class="pin"/><text x="674" y="256" text-anchor="start" class="t-pin pin">VN · 39</text><circle cx="660" cy="288" r="5" class="pin"/><text x="674" y="292" text-anchor="start" class="t-pin pin">D34</text><circle cx="660" cy="324" r="5" class="pin"/><text x="674" y="328" text-anchor="start" class="t-pin pin">D35</text><circle cx="660" cy="360" r="5" class="pin"/><text x="674" y="364" text-anchor="start" class="t-pin pin">D32</text><circle cx="660" cy="396" r="5" class="pin"/><text x="674" y="400" text-anchor="start" class="t-pin pin">D33</text><circle cx="660" cy="432" r="5" class="pin"/><text x="674" y="436" text-anchor="start" class="t-pin pin">D25</text><circle cx="660" cy="468" r="5" class="pin"/><text x="674" y="472" text-anchor="start" class="t-pin pin">D26</text><circle cx="660" cy="504" r="5" class="pin"/><text x="674" y="508" text-anchor="start" class="t-pin pin">D27</text><circle cx="660" cy="540" r="5" class="pin"/><text x="674" y="544" text-anchor="start" class="t-pin pin">D14</text><circle cx="660" cy="576" r="5" class="pin p-evit"/><text x="674" y="580" text-anchor="start" class="t-pin pin p-evit">D12</text><circle cx="660" cy="612" r="5" class="pin"/><text x="674" y="616" text-anchor="start" class="t-pin pin">D13</text><circle cx="660" cy="648" r="5" class="pin p-gnd"/><text x="674" y="652" text-anchor="start" class="t-pin pin p-gnd">GND</text><circle cx="660" cy="684" r="5" class="pin p-v5"/><text x="674" y="688" text-anchor="start" class="t-pin pin p-v5">VIN</text><circle cx="860" cy="180" r="5" class="pin"/><text x="846" y="184" text-anchor="end" class="t-pin pin">D23</text><circle cx="860" cy="216" r="5" class="pin"/><text x="846" y="220" text-anchor="end" class="t-pin pin">D22</text><circle cx="860" cy="252" r="5" class="pin p-evit"/><text x="846" y="256" text-anchor="end" class="t-pin pin p-evit">TX0</text><circle cx="860" cy="288" r="5" class="pin p-evit"/><text x="846" y="292" text-anchor="end" class="t-pin pin p-evit">RX0</text><circle cx="860" cy="324" r="5" class="pin p-flu"/><text x="846" y="328" text-anchor="end" class="t-pin pin p-flu">D21</text><circle cx="860" cy="360" r="5" class="pin"/><text x="846" y="364" text-anchor="end" class="t-pin pin">D19</text><circle cx="860" cy="396" r="5" class="pin"/><text x="846" y="400" text-anchor="end" class="t-pin pin">D18</text><circle cx="860" cy="432" r="5" class="pin p-evit"/><text x="846" y="436" text-anchor="end" class="t-pin pin p-evit">D5</text><circle cx="860" cy="468" r="5" class="pin"/><text x="846" y="472" text-anchor="end" class="t-pin pin">TX2 · 17</text><circle cx="860" cy="504" r="5" class="pin"/><text x="846" y="508" text-anchor="end" class="t-pin pin">RX2 · 16</text><circle cx="860" cy="540" r="5" class="pin p-flu"/><text x="846" y="544" text-anchor="end" class="t-pin pin p-flu">D4</text><circle cx="860" cy="576" r="5" class="pin p-evit"/><text x="846" y="580" text-anchor="end" class="t-pin pin p-evit">D2</text><circle cx="860" cy="612" r="5" class="pin p-evit"/><text x="846" y="616" text-anchor="end" class="t-pin pin p-evit">D15</text><circle cx="860" cy="648" r="5" class="pin p-gnd"/><text x="846" y="652" text-anchor="end" class="t-pin pin p-gnd">GND</text><circle cx="860" cy="684" r="5" class="pin"/><text x="846" y="688" text-anchor="end" class="t-pin pin">3V3</text><rect x="1050" y="245" width="200" height="80" rx="9" class="comp" style="fill:#EEF3CC;stroke:#5B8A1A"/><text x="1238" y="267" text-anchor="end" class="t-comp">YF-S401 · F1</text><text x="1238" y="284" text-anchor="end" class="t-small">caída de T3 (después de P2)</text><text x="1238" y="315" text-anchor="end" class="t-spin">VCC · GND</text><line x1="1250" y1="306" x2="1266" y2="306" class="w" style="stroke:#D23F3F"/><line x1="1250" y1="316" x2="1266" y2="316" class="w" style="stroke:#1F2A3A"/><text x="1270" y="310" text-anchor="start" class="t-tag" style="fill:#D23F3F">5V</text><text x="1270" y="323" text-anchor="start" class="t-tag" style="fill:#1F2A3A">GND</text><path d="M860,324 L905,324 L905,300 L1050,300" class="w" style="stroke:#5B8A1A"/><circle cx="1050" cy="300" r="4" style="fill:#5B8A1A"/><text x="1060" y="304" text-anchor="start" class="t-spin">Señal</text><g><line x1="990" y1="311" x2="990" y2="320" class="w thin" style="stroke:#1F2A3A"/><line x1="983" y1="320" x2="997" y2="320" class="gsym"/><line x1="986" y1="324" x2="994" y2="324" class="gsym"/><rect x="960" y="289" width="60" height="22" rx="5" class="divbox" style="stroke:#5B8A1A"/><text x="990" y="304" text-anchor="middle" class="t-div">10k / 20k</text></g><rect x="1050" y="575" width="200" height="80" rx="9" class="comp" style="fill:#EEF3CC;stroke:#5B8A1A"/><text x="1238" y="597" text-anchor="end" class="t-comp">YF-S401 · F2</text><text x="1238" y="614" text-anchor="end" class="t-small">caída de T1 (después de P3)</text><text x="1238" y="645" text-anchor="end" class="t-spin">VCC · GND</text><line x1="1250" y1="636" x2="1266" y2="636" class="w" style="stroke:#D23F3F"/><line x1="1250" y1="646" x2="1266" y2="646" class="w" style="stroke:#1F2A3A"/><text x="1270" y="640" text-anchor="start" class="t-tag" style="fill:#D23F3F">5V</text><text x="1270" y="653" text-anchor="start" class="t-tag" style="fill:#1F2A3A">GND</text><path d="M860,540 L875,540 L875,630 L1050,630" class="w" style="stroke:#5B8A1A"/><circle cx="1050" cy="630" r="4" style="fill:#5B8A1A"/><text x="1060" y="634" text-anchor="start" class="t-spin">Señal</text><g><line x1="990" y1="641" x2="990" y2="650" class="w thin" style="stroke:#1F2A3A"/><line x1="983" y1="650" x2="997" y2="650" class="gsym"/><line x1="986" y1="654" x2="994" y2="654" class="gsym"/><rect x="960" y="619" width="60" height="22" rx="5" class="divbox" style="stroke:#5B8A1A"/><text x="990" y="634" text-anchor="middle" class="t-div">10k / 20k</text></g></svg></div><div class="leg"><span><i style="background:#2961B1"></i>Nivel HC-SR04</span><span><i style="background:#7A6142"></i>pH / turbidez</span><span><i style="background:#E07B00"></i>Potenciómetro (3.3 V)</span><span><i style="background:#5B8A1A"></i>Flujo YF-S401</span><span><i style="background:#B07300"></i>Bombas TIP120</span><span><i style="background:#7B4FB0"></i>Llave táctil</span><span><i style="background:#0E8A7E"></i>LEDs</span><span><i style="background:#D23F3F"></i>+5 V</span><span><i style="background:#1F2A3A"></i>GND</span><span><i style="background:#3A4556"></i>Pines a evitar (arranque / USB)</span></div></section><section><h2>Conexiones</h2><div class="panel scroll"><table><thead><tr><th>Componente</th><th>Su pin</th><th>Va a</th><th>En el cable</th></tr></thead><tbody><tr><td>YF-S401 · F1 caída de T3 (P2)</td><td>Amarillo (señal)</td><td><span class="pc" style="background:#5B8A1A">GPIO21</span></td><td>10k / 20k</td></tr><tr><td>YF-S401 · F2 caída de T1 (P3)</td><td>Amarillo (señal)</td><td><span class="pc" style="background:#5B8A1A">GPIO4</span></td><td>10k / 20k</td></tr><tr><td>Sensores de 5 V</td><td>VCC / V+ / rojo</td><td><span class="pc" style="background:#D23F3F">riel +5 V</span></td><td>—</td></tr><tr><td></td><td>GND / G / negro</td><td><span class="pc" style="background:#1F2A3A">riel GND</span></td><td>—</td></tr></tbody></table></div></section><section><h2>Plomería</h2><div class="panel scroll"><svg viewBox="0 0 1000 540" class="esq2" role="img" aria-label="Plomería: tanques, bombas, sensores de flujo y espacio de aire">
+<path d="M40,70 L140,30 L240,70" style="fill:none;stroke:#7A6142;stroke-width:3"/><text x="140" y="22" text-anchor="middle" class="t-small">techo (lluvia)</text>
+<path d="M200,70 L200,120" class="w hose" style="stroke:#5B8AC9"/>
+<rect x="140" y="187.5" width="130" height="82.5" style="fill:#5B8AC9;opacity:.35"/><path d="M140,120 L140,270 L270,270 L270,120" style="fill:none;stroke:#1F2A3A;stroke-width:2"/><text x="205.0" y="290" text-anchor="middle" class="t-comp">T2 · Rain</text><text x="205.0" y="306" text-anchor="middle" class="t-small">lluvia del techo</text>
+<circle cx="175" cy="250" r="14" style="fill:#fff;stroke:#B07300;stroke-width:1.8"/><text x="175" y="254" text-anchor="middle" class="t-tag" style="fill:#B07300">P1</text>
+<path d="M175,236 L175,90 L330,90 L330,100" class="w hose" style="stroke:#5B8AC9"/>
+<rect x="300" y="100" width="60" height="50" rx="6" style="fill:#F3EDE3;stroke:#7A6142;stroke-width:1.6"/><text x="330" y="129" text-anchor="middle" class="t-tag" style="fill:#7A6142">FILTRO</text>
+<path d="M330,150 L330,160 L400,160 L400,186" class="w hose" style="stroke:#5B8A1A"/>
+<rect x="380" y="215.0" width="130" height="105.0" style="fill:#5B8A1A;opacity:.35"/><path d="M380,170 L380,320 L510,320 L510,170" style="fill:none;stroke:#1F2A3A;stroke-width:2"/><text x="445.0" y="340" text-anchor="middle" class="t-comp">T3 · Filtered</text><text x="445.0" y="356" text-anchor="middle" class="t-small">pH · turbidez SIM</text>
+<circle cx="480" cy="300" r="14" style="fill:#fff;stroke:#B07300;stroke-width:1.8"/><text x="480" y="304" text-anchor="middle" class="t-tag" style="fill:#B07300">P2</text>
+<path d="M480,286 L480,80 L640,80 L640,150" class="w hose" style="stroke:#5B8A1A"/>
+<rect x="620" y="129" width="40" height="22" rx="5" style="fill:#EEF3CC;stroke:#5B8A1A;stroke-width:1.6"/><text x="640" y="144" text-anchor="middle" class="t-tag" style="fill:#5B8A1A">F1</text>
+<path d="M640,151 L640,196" class="w hose" style="stroke:#5B8A1A"/>
+<circle cx="560" cy="80" r="4.5" style="fill:#fff;stroke:#5B8A1A;stroke-width:2"/>
+<text x="580" y="104" text-anchor="middle" class="t-small" style="font-size:10px">agujeritos antisifón</text>
+<rect x="20" y="370.0" width="130" height="120.0" style="fill:#2961B1;opacity:.35"/><path d="M20,340 L20,490 L150,490 L150,340" style="fill:none;stroke:#1F2A3A;stroke-width:2"/><text x="85.0" y="510" text-anchor="middle" class="t-comp">T1 · Service</text><text x="85.0" y="526" text-anchor="middle" class="t-small">red + flotador · pH · turbidez SIM</text>
+<path d="M6,380 L20,380" class="w hose" style="stroke:#2961B1"/><text x="6" y="372" class="t-small" style="font-size:10px">red</text>
+<circle cx="55" cy="470" r="14" style="fill:#fff;stroke:#B07300;stroke-width:1.8"/><text x="55" y="474" text-anchor="middle" class="t-tag" style="fill:#B07300">P3</text>
+<path d="M55,456 L55,322 L285,322 L285,60 L700,60 L700,150" class="w hose" style="stroke:#2961B1"/>
+<rect x="680" y="129" width="40" height="22" rx="5" style="fill:#EEF3CC;stroke:#5B8A1A;stroke-width:1.6"/><text x="700" y="144" text-anchor="middle" class="t-tag" style="fill:#5B8A1A">F2</text>
+<path d="M700,151 L700,196" class="w hose" style="stroke:#2961B1"/>
+<circle cx="600" cy="60" r="4.5" style="fill:#fff;stroke:#2961B1;stroke-width:2"/>
+<line x1="610" y1="196" x2="730" y2="196" style="stroke:#7A6142;stroke-width:5;stroke-linecap:round"/><text x="740" y="200" class="t-small">soporte + cinchos</text>
+<path d="M640,196 L640,214" style="stroke:#5B8A1A;stroke-width:6"/><path d="M700,196 L700,214" style="stroke:#2961B1;stroke-width:6"/>
+<text x="616" y="232" text-anchor="end" class="t-small">tubos rígidos</text>
+<line x1="745" y1="214" x2="745" y2="238" style="stroke:#857C6A"/><line x1="740" y1="214" x2="750" y2="214" style="stroke:#857C6A"/><line x1="740" y1="238" x2="750" y2="238" style="stroke:#857C6A"/>
+<text x="756" y="230" class="t-tag" style="fill:#B07300">≈ 2 cm de aire</text>
+<path d="M600,238 L740,238 L686,290 L686,330 L654,330 L654,290 Z" style="fill:#fff;stroke:#1F2A3A;stroke-width:2"/>
+<text x="670" y="256" text-anchor="middle" class="t-small">embudo</text>
+<path d="M670,330 L670,380" class="w hose" style="stroke:#1F2A3A"/>
+<rect x="620" y="380" width="100" height="44" rx="8" style="fill:#F0E9F8;stroke:#7B4FB0;stroke-width:1.6"/>
+<text x="670" y="400" text-anchor="middle" class="t-comp">Llave jardín</text><text x="670" y="416" text-anchor="middle" class="t-small">táctil · REAL</text>
+<text x="780" y="300" class="t-small">Los tubos nunca tocan el agua</text>
+<text x="780" y="316" class="t-small">del embudo: el agua no puede</text>
+<text x="780" y="332" class="t-small">regresar por la bomba apagada</text>
+<text x="780" y="348" class="t-small">ni mezclar lluvia con servicio.</text>
+<text x="780" y="376" class="t-small" style="fill:#5B8A1A">verde = ruta de lluvia filtrada (P2)</text>
+<text x="780" y="392" class="t-small" style="fill:#2961B1">azul = ruta de servicio (P3)</text>
+</svg></div></section>
+<section class="grid2">
+  <div class="panel"><h2>Subir el programa</h2><ol><li>Abre <code>04_flujo.ino</code> (en esta misma carpeta) con Arduino IDE.</li>
+<li>Elige la placa <b>ESP32 Dev Module</b> y el puerto <b>COM</b> que aparece al conectar el ESP32 (COM3, COM5…). Si no aparece, instala el driver CP210x o CH340 y usa un cable USB de datos.</li>
+<li>Dale a <b>Subir</b>. Si se queda en "Connecting…", mantén presionado el botón <b>BOOT</b> hasta que empiece a subir.</li>
+<li>Cuando diga "Done uploading", abre el <b>Monitor Serie</b> a <b>115200 baudios</b>.</li></ol></div>
+  <div class="panel"><h2>Lo que debes ver</h2><pre>=== Prueba 04 · Flujo YF-S401 ===  (escribe r para reiniciar)
+F1  1.62 L/min · 0.151 L (889 pulsos)   |   F2  0.00 L/min · 0.000 L (0 pulsos)</pre></div>
+</section>
+<section class="panel"><h2>Cómo probarlo</h2><ol><li>Respeta la flecha del sensor: hacia abajo, en la dirección del agua.</li><li>Sopla suave o pasa agua: los pulsos deben subir. Escribe <b>r</b> para poner los contadores en 0.</li><li>Pasa exactamente 1 L: el número de pulsos es tus pulsos por litro. <code>FLUJO_FACTOR</code> = pulsos ÷ 60 (≈ 98).</li><li>Cuando funcionen, pon <code>USAR_FLUJO_F1</code> y <code>USAR_FLUJO_F2 = true</code>.</li></ol></section>
+<section class="warn"><h3>Si algo falla</h3><ul><li><b>Siempre 0:</b> el cable amarillo no está en su pin o el divisor está del lado equivocado.</li><li><b>Cuenta sin agua:</b> un cable suelto agarra ruido. Revisa la GND.</li><li><b>Marca menos de lo real:</b> el caudal es menor a 0.3 L/min (fuera de rango) o hay aire en la manguera.</li></ul></section>
+</div></body></html>

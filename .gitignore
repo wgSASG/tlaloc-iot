@@ -1,0 +1,18 @@
+# Claves WiFi reales (usa credenciales.ejemplo.h como plantilla)
+credenciales.h
+
+# Compilación de Arduino
+build/
+
+# Python
+.venv/
+.venv-win/
+__pycache__/
+*.pyc
+
+# Base de datos de prueba (se crea sola si MySQL no responde)
+*.db
+
+# Sistema
+.DS_Store
+Thumbs.db
