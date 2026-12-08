@@ -1,74 +1,62 @@
 /*
-  Prueba 07 · Llave del jardín con sensor táctil (touch del ESP32, GPIO32 = T9)
+  Prueba 07 · Llave del jardín con interruptor de enclavamiento (GPIO33)
   Monitor Serie a 115200 con "Nueva línea".
 
-  Conexión: un cable de GPIO32 a la llave metálica (o a una lámina de aluminio pegada en la llave).
-            Nada más: el ESP32 mide la capacitancia; no lleva resistencia ni GND.
-            Mantén el cable corto (< 30 cm) y lejos de los cables de las bombas.
+  Conexión: interruptor de enclavamiento 8.5 mm (6 pines, se queda hundido).
+            Pata del centro de una fila → GPIO33 · pata de la orilla de la misma fila → GND.
+            Sin resistencia: el ESP32 usa su pull-up interno (INPUT_PULLUP).
+            (Antes era una llave táctil de aluminio en GPIO32; se cambió el 29-nov porque fallaba.)
 
   QUÉ HACE:
-   1. Al arrancar mide 2 s SIN TOCAR para sacar la base (valor en reposo).
-   2. Cuando el valor baja a menos de TOQUE_RAZON × base durante TOQUE_MIN_MS, cuenta un toque.
-   3. Cada toque cambia ABIERTA / CERRADA (en el firmware eso prende P2 o P3). Se cierra sola a los 3 min.
-  CALIBRAR: mira "valor" sin tocar y tocando. Si los toques no se detectan, sube TOQUE_RAZON (ej. 0.80);
-            si se activa solo, bájalo (ej. 0.60). Copia los números en firmware/tlaloc/tlaloc.ino.
-  Comandos: b = volver a medir la base · v = mostrar valores cada 200 ms (otra vez v para quitar)
+   1. Lee el pin cada 5 ms. LOW = interruptor hundido, HIGH = suelto.
+   2. Cada CAMBIO estable (≥ BOTON_MS) cuenta como una acción: abre o cierra la llave
+      (en el firmware eso prende P2 o P3 según el modo). Se cierra sola a los 3 min.
+   3. El estado al arrancar NO cuenta como acción.
+  Comandos: v = estado del pin ahora · escanear = lee los pines libres con pull-up
+            (sirve para encontrar a qué pin llegó el cable).
 */
-const int PIN_TOQUE = 32;
-float TOQUE_RAZON = 0.70;          // <- igual que en el firmware
-const unsigned long TOQUE_MIN_MS = 150;
+const int PIN_BOTON = 33;               // <- igual que PIN_TOQUE en firmware/tlaloc/tlaloc.ino
+const unsigned long BOTON_MS = 50;      // filtro de rebote
 const unsigned long MAX_ABIERTA_MS = 180000;
 
-float base = 0;
-bool tocando = false, usado = false, abierta = false, verValores = false;
-unsigned long desde = 0, abiertaDesde = 0, ultimoVer = 0;
-
-float leer() {                      // promedio de 8 lecturas
-  uint32_t s = 0;
-  for (int i = 0; i < 8; i++) s += touchRead(PIN_TOQUE);
-  return s / 8.0;
-}
-
-void medirBase() {
-  Serial.println("Midiendo base 2 s: NO toques la llave...");
-  float s = 0; int n = 0;
-  unsigned long t = millis();
-  while (millis() - t < 2000) { s += leer(); n++; delay(20); }
-  base = s / n;
-  Serial.printf("Base = %.0f · umbral = %.0f (%.0f %%)\n", base, base * TOQUE_RAZON, TOQUE_RAZON * 100);
-  if (base < 5) Serial.println("  <- base casi 0: ¿el cable está en GPIO32?");
-}
-
-void cambiar(const char* por) {
-  abierta = !abierta;
-  abiertaDesde = millis();
-  Serial.printf(">> LLAVE %s (%s)\n", abierta ? "ABIERTA" : "CERRADA", por);
-}
+bool estable = false, crudo = false, abierta = false;
+unsigned long desde = 0, abiertaDesde = 0;
 
 void setup() {
   Serial.begin(115200);
-  delay(500);
-  Serial.println("\n=== Prueba 07 · Llave táctil (GPIO32) ===");
-  medirBase();
+  delay(300);
+  pinMode(PIN_BOTON, INPUT_PULLUP);
+  delay(5);
+  estable = crudo = digitalRead(PIN_BOTON) == LOW;
+  Serial.println("\n=== Prueba 07 · Llave del jardín (interruptor, GPIO33) ===");
+  Serial.printf("Al arrancar el botón está %s (esto no cuenta como acción)\n", estable ? "HUNDIDO" : "suelto");
 }
 
 void loop() {
-  float v = leer();
-  // En el ESP32 clásico el valor BAJA al tocar
-  bool ahora = v < base * TOQUE_RAZON;
-  if (ahora && !tocando) { tocando = true; usado = false; desde = millis(); }
-  if (!ahora) tocando = false;
-  if (tocando && !usado && millis() - desde >= TOQUE_MIN_MS) { usado = true; cambiar("toque"); }
-  if (abierta && millis() - abiertaDesde > MAX_ABIERTA_MS) cambiar("3 min máx");
+  bool cerrado = digitalRead(PIN_BOTON) == LOW;
+  if (cerrado != crudo) { crudo = cerrado; desde = millis(); }
+  else if (cerrado != estable && millis() - desde >= BOTON_MS) {
+    estable = cerrado;
+    abierta = !abierta;
+    abiertaDesde = millis();
+    Serial.printf("Botón %s -> llave %s\n", cerrado ? "hundido" : "suelto", abierta ? "ABIERTA" : "CERRADA");
+  }
+  if (abierta && millis() - abiertaDesde > MAX_ABIERTA_MS) {
+    abierta = false;
+    Serial.println("3 min abierta -> llave CERRADA sola");
+  }
 
-  if (verValores && millis() - ultimoVer > 200) {
-    ultimoVer = millis();
-    Serial.printf("valor %.0f · base %.0f · %.0f %% %s\n", v, base, v / base * 100, ahora ? "<- TOCANDO" : "");
-  }
   if (Serial.available()) {
-    char c = Serial.read();
-    if (c == 'b') medirBase();
-    if (c == 'v') verValores = !verValores;
+    String l = Serial.readStringUntil('\n');
+    l.trim();
+    if (l == "v") Serial.printf("GPIO%d = %s\n", PIN_BOTON, digitalRead(PIN_BOTON) == LOW ? "LOW (hundido)" : "HIGH (suelto)");
+    if (l == "escanear") {
+      const int libres[] = {13, 14, 25, 26, 27, 32, 33};   // pines que aceptan pull-up interno
+      Serial.print("LOW = conectado a GND:");
+      for (int p : libres) { pinMode(p, INPUT_PULLUP); delayMicroseconds(50); Serial.printf(" %d=%d", p, digitalRead(p)); }
+      Serial.println();
+      pinMode(PIN_BOTON, INPUT_PULLUP);
+    }
   }
-  delay(10);
+  delay(5);
 }

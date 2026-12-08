@@ -6,6 +6,20 @@ Maqueta de un sistema doméstico que junta agua de lluvia, la filtra, revisa su 
 
 ![Home](docs/img/home.png)
 
+## Entregables del proyecto
+
+| | Archivo |
+|---|---|
+| 📘 **Booklet del proyecto** (documentación completa, 11 págs., inglés) | [`docs/Tlaloc-Booklet.pdf`](docs/Tlaloc-Booklet.pdf) |
+| 📗 Booklet corto (versión anterior, 6 págs.) | [`ProjectBooklet.Tlaloc.pdf`](ProjectBooklet.Tlaloc.pdf) |
+| 🎞️ **Diapositivas de la presentación final** | [`docs/Tlaloc-Pitch-Deck.pptx`](docs/Tlaloc-Pitch-Deck.pptx) · [PDF](docs/Tlaloc-Pitch-Deck.pdf) |
+| 🎥 **Videos** (presentación final y participación) | ver [Videos](#videos) |
+| 🔌 **Circuito** (no hicimos PCB: diagrama de conexiones, tabla de pines, alimentación y armado) | [`docs/circuito/`](docs/circuito/) |
+| 📄 **Manuales** del procesador y los sensores | [`docs/manuales/`](docs/manuales/) |
+| 🧪 **Pruebas por componente** con su guía | [`pruebas/`](pruebas/) |
+| 🎨 Diseño (wireframes) y presentación de componentes | [`docs/Tlaloc.pdf`](docs/Tlaloc.pdf) · [`docs/Tlaloc-Presentation.pdf`](docs/Tlaloc-Presentation.pdf) |
+
+
 ## Cómo funciona
 
 ```
@@ -60,7 +74,7 @@ Cinco pantallas (Home, Water, Usage, Control, Lalo) + alertas + ajustes. Lalo re
 | `servidor/` | `servidor.py` (broker MQTT + Flask), `nucleo.py` (reglas, evaluación, alertas), `lalo.py`, `telegram_bot.py`, `db.py`, `schema.sql`, `config.py`, simulador del ESP32 |
 | `web/` | La página (HTML, CSS y JS sin frameworks, gráficas SVG propias) |
 | `conexiones/` | `conexiones_tlaloc.html`: diagrama completo, tabla de pines y alimentación. `_generar.py` lo vuelve a crear junto con las guías de `pruebas/` |
-| `docs/` | Diseño (`Tlaloc.pdf`, `tlaloc-wireframes-v3.html`), presentación y capturas |
+| `docs/` | Booklet, diapositivas, diseño (`Tlaloc.pdf`, `tlaloc-wireframes-v3.html`), capturas, `circuito/` y `manuales/` |
 
 ## Cómo correrlo
 
@@ -97,4 +111,21 @@ Cinco pantallas (Home, Water, Usage, Control, Lalo) + alertas + ajustes. Lalo re
 
 Abril Odette Jiménez Sánchez · Arturo Sebastián García Soto · Georgina García Martínez · Eithan Marc Banhaim
 
-Proyecto final de IoT, 2026.
+Proyecto final de IoT · Tecnológico de Monterrey · diciembre 2026.
+
+## Videos
+
+- Presentación final (presentación, demostración y preguntas): *link pendiente*
+- Video de participación: *link pendiente*
+
+## Referencias
+
+- Espressif Systems. *ESP32 Series Datasheet* y *ESP32 Technical Reference Manual*. https://www.espressif.com/en/support/documents/technical-documents (copias en `docs/manuales/`)
+- ElecFreaks. *Ultrasonic Ranging Module HC-SR04*. https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
+- onsemi. *TIP120/TIP121/TIP122 Darlington transistors*. https://www.onsemi.com/download/data-sheet/pdf/tip120-d.pdf
+- DFRobot. *Turbidity sensor SEN0189* (sensor real para la siguiente versión). https://wiki.dfrobot.com/Turbidity_sensor_SKU__SEN0189
+- OASIS. *MQTT Version 3.1.1*. https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html
+- PubSubClient (cliente MQTT para Arduino). https://github.com/knolleary/pubsubclient
+- Flask. https://flask.palletsprojects.com · amqtt (broker MQTT en Python). https://github.com/Yakifo/amqtt
+- INEGI, Sistema de Información de Derechos Sociales (2024), vía Xataka México: solo 53.4 % de la población recibe agua diario. https://www.xataka.com.mx/otros-1/agua-derecho-mexico-solo-mitad-poblacion-recibe-todos-dias-casa
+- SEDEMA CDMX. Evaluaciones internas del programa *Cosecha de Lluvia* 2022 y 2023. https://www.sedema.cdmx.gob.mx/storage/app/media/CosechaDeLluvia/Evaluacion_interna_del_programa_social_Cosecha_de_Lluvia_2022.pdf

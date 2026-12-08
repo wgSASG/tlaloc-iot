@@ -40,8 +40,8 @@ COMP = {
                 pines=[("Po", 288, "D34", DV, 600)], pwr="5"),
     "ph1": dict(lado="L", y0=326, h=84, t="PH-4502C · pH T1", s="agua de servicio", k="cal",
                 pines=[("Po", 382, "D35", DV, 562)], pwr="5"),
-    "touch": dict(lado="L", y0=420, h=84, t="Llave táctil (jardín)", s="aluminio + cinta · cable < 30 cm", k="tac",
-                  pines=[("cable", 486, "D32", None, 574)], pwr=None),
+    "touch": dict(lado="L", y0=420, h=84, t="Llave del jardín · interruptor", s="enclavamiento 8.5 mm · a GND", k="tac",
+                  pines=[("centro", 486, "D33", None, 574)], pwr=None),
     "tip": dict(lado="L", y0=514, h=150, t="3 × TIP120 · bombas", s="ver diagrama de bombas", k="tip",
                 pines=[("Base Q1 · P1", 566, "D25", "1 kΩ", 586), ("Base Q2 · P2", 598, "D26", "1 kΩ", 598),
                        ("Base Q3 · P3", 630, "D27", "1 kΩ", 610)], pwr="tip"),
@@ -275,16 +275,18 @@ def _leds_svg():
 LEDS_SVG = _leds_svg()
 
 # ------------------------------------------------------------------ llave táctil y potenciómetro (detalles chicos)
-TOQUE_SVG = f'''<svg viewBox="0 0 380 220" class="det" role="img" aria-label="Conexión de la llave táctil">
-<rect x="20" y="90" width="80" height="40" rx="8" class="board"/><text x="60" y="115" text-anchor="middle" class="t-chip" style="font-size:13px">GPIO32</text>
-<path d="M100,110 C150,110 160,60 210,60" class="w" style="stroke:{COL['tac']}"/>
-<text x="120" y="150" class="t-small">un solo cable, &lt; 30 cm,</text><text x="120" y="166" class="t-small">lejos de los de las bombas</text>
-<rect x="210" y="40" width="130" height="40" rx="6" style="fill:#D8DDE3;stroke:#8A939E;stroke-width:1.5"/>
-<text x="275" y="64" text-anchor="middle" class="t-comp">aluminio</text>
-<rect x="204" y="34" width="142" height="52" rx="8" style="fill:none;stroke:{COL['tac']};stroke-dasharray:4 3"/>
-<text x="275" y="104" text-anchor="middle" class="t-small">pegado en la llave del jardín,</text>
-<text x="275" y="120" text-anchor="middle" class="t-small">cubierto con cinta transparente</text>
-<text x="20" y="200" class="t-small">Sin resistencia ni GND: el ESP32 mide el cambio cuando lo tocas.</text>
+TOQUE_SVG = f'''<svg viewBox="0 0 380 220" class="det" role="img" aria-label="Conexión del interruptor de la llave">
+<rect x="20" y="60" width="80" height="40" rx="8" class="board"/><text x="60" y="85" text-anchor="middle" class="t-chip" style="font-size:13px">GPIO33</text>
+<rect x="20" y="130" width="80" height="40" rx="8" style="fill:{TINT['gnd']};stroke:{COL['gnd']}"/><text x="60" y="155" text-anchor="middle" class="t-comp">GND</text>
+<path d="M100,80 C150,80 170,96 222,96" class="w" style="stroke:{COL['tac']}"/>
+<path d="M100,150 C150,150 170,124 222,124" class="w" style="stroke:{COL['gnd']}"/>
+<rect x="222" y="70" width="96" height="80" rx="8" style="fill:{TINT['tac']};stroke:{COL['tac']};stroke-width:1.6"/>
+<circle cx="250" cy="96" r="5" style="fill:{COL['tac']}"/><circle cx="250" cy="124" r="5" style="fill:{COL['gnd']}"/>
+<circle cx="290" cy="96" r="4" style="fill:#fff;stroke:#8A939E"/><circle cx="290" cy="124" r="4" style="fill:#fff;stroke:#8A939E"/>
+<text x="270" y="64" text-anchor="middle" class="t-small">interruptor 8.5 mm</text>
+<text x="262" y="96" class="t-small" style="font-size:10px">centro</text><text x="262" y="124" class="t-small" style="font-size:10px">orilla</text>
+<text x="20" y="196" class="t-small">Sin resistencia: el ESP32 usa su pull-up interno (INPUT_PULLUP).</text>
+<text x="20" y="212" class="t-small">Hundido = LOW · suelto = HIGH. Cada cambio abre o cierra la llave.</text>
 </svg>'''
 
 POT_DET_SVG = f'''<svg viewBox="0 0 380 220" class="det" role="img" aria-label="Conexión del potenciómetro">
@@ -372,7 +374,7 @@ def _hidra_svg():
 <text x="670" y="256" text-anchor="middle" class="t-small">embudo</text>
 <path d="M670,330 L670,380" class="{H}" style="stroke:#1F2A3A"/>
 <rect x="620" y="380" width="100" height="44" rx="8" style="fill:{TINT['tac']};stroke:{COL['tac']};stroke-width:1.6"/>
-<text x="670" y="400" text-anchor="middle" class="t-comp">Llave jardín</text><text x="670" y="416" text-anchor="middle" class="t-small">táctil · REAL</text>
+<text x="670" y="400" text-anchor="middle" class="t-comp">Llave jardín</text><text x="670" y="416" text-anchor="middle" class="t-small">interruptor · REAL</text>
 <text x="780" y="300" class="t-small">Los tubos nunca tocan el agua</text>
 <text x="780" y="316" class="t-small">del embudo: el agua no puede</text>
 <text x="780" y="332" class="t-small">regresar por la bomba apagada</text>
@@ -442,7 +444,7 @@ a{color:var(--brand)}
 
 LEYENDA = "".join(f'<span><i style="background:{COL[k]}"></i>{t}</span>' for k, t in
                   [("niv", "Nivel HC-SR04"), ("cal", "pH / turbidez"), ("v3", "Potenciómetro (3.3 V)"), ("flu", "Flujo YF-S401"),
-                   ("tip", "Bombas TIP120"), ("tac", "Llave táctil"), ("led", "LEDs"), ("v5", "+5 V"), ("gnd", "GND")]) + \
+                   ("tip", "Bombas TIP120"), ("tac", "Llave (interruptor)"), ("led", "LEDs"), ("v5", "+5 V"), ("gnd", "GND")]) + \
     '<span><i style="background:#3A4556"></i>Pines a evitar (arranque / USB)</span>'
 
 
@@ -462,7 +464,8 @@ FILAS = {
             ("", "extremos", pc("3V3", "v3") + " " + pc("GND", "gnd"), "—")],
     "f1": [("YF-S401 · F1 caída de T3 (P2)", "Amarillo (señal)", pc("GPIO21", "flu"), "10k / 20k")],
     "f2": [("YF-S401 · F2 caída de T1 (P3)", "Amarillo (señal)", pc("GPIO4", "flu"), "10k / 20k")],
-    "touch": [("Llave táctil del jardín", "cable al aluminio", pc("GPIO32", "tac"), "— (nada más)")],
+    "touch": [("Interruptor de la llave del jardín", "centro de una fila", pc("GPIO33", "tac"), "— (pull-up interno)"),
+              ("", "orilla de la misma fila", pc("GND", "gnd"), "—")],
     "tip": [("TIP120 Q1 → P1", "Base", pc("GPIO25", "tip"), "1 kΩ + 10 kΩ a GND"), ("TIP120 Q2 → P2", "Base", pc("GPIO26", "tip"), "1 kΩ + 10 kΩ a GND"),
             ("TIP120 Q3 → P3", "Base", pc("GPIO27", "tip"), "1 kΩ + 10 kΩ a GND"),
             ("", "Emisor · Colector", pc("GND", "gnd") + " · negro (−) de la bomba", "—"),
@@ -504,7 +507,7 @@ MATERIAL = [
     ("Resistencia 1 kΩ", "3 + 1 = 4", "bases de los TIP120 + NPN"),
     ("Resistencia 220 Ω", "6", "una por llave"),
     ("Capacitor electrolítico 470–1000 µF ≥ 10 V", "1", "entre +5 V y GND (recomendado)"),
-    ("Papel aluminio + cinta transparente", "—", "llave táctil"),
+    ("Interruptor de enclavamiento 8.5 mm (6 pines)", "1", "llave del jardín"),
     ("Manguera, 2 tubos rígidos cortos, embudo, soporte y cinchos", "—", "espacio de aire"),
     ("Filtro (arena / carbón) y 3 recipientes de 2.26 L", "—", "T1, T2, T3"),
 ]
@@ -514,11 +517,11 @@ TABLA_MAT = ('<div class="panel scroll"><table><thead><tr><th>Material</th><th>C
 # ------------------------------------------------------------------ página general
 TODOS = ["pot3", "pot", "ph3", "ph1", "touch", "tip", "leds", "fuente", "lv2", "f1", "lv3", "lv1", "f2"]
 NAV = ('<nav class="nav"><a href="#esp32">ESP32</a><a href="#pines">Tabla de pines</a><a href="#bombas">Bombas</a>'
-       '<a href="#leds">LEDs</a><a href="#toque">Llave táctil y potenciómetros</a><a href="#plomeria">Plomería</a>'
+       '<a href="#leds">LEDs</a><a href="#toque">Llave y potenciómetros</a><a href="#plomeria">Plomería</a>'
        '<a href="#material">Material</a><a href="#orden">Orden de armado</a></nav>')
 general = f'''
 <header><div class="k">Tlaloc · hardware</div><h1>Conexiones de Tlaloc</h1>
-<p class="lead">Todo lo físico de la maqueta: sensores, bombas con TIP120, llave táctil, LEDs de las llaves, 2 potenciómetros (turbidez simulada),
+<p class="lead">Todo lo físico de la maqueta: sensores, bombas con TIP120, llave del jardín (interruptor), LEDs de las llaves, 2 potenciómetros (turbidez simulada),
 alimentación y plomería. Los pines son los mismos de <code>firmware/tlaloc/tlaloc.ino</code>. Arma y prueba un componente a la vez
 con las guías de <code>pruebas/</code> (enlaces al final).</p>{NAV}</header>
 <section id="esp32"><h2>ESP32 completo</h2><div class="panel scroll">{esquema(TODOS, "Diagrama completo de conexiones del ESP32")}</div><div class="leg">{LEYENDA}</div></section>
@@ -535,7 +538,7 @@ con las guías de <code>pruebas/</code> (enlaces al final).</p>{NAV}</header>
   <div class="panel"><h2>Por qué los divisores 10k / 20k</h2>
     <p>Los sensores trabajan a 5 V, pero un pin del ESP32 solo aguanta 3.3 V. El divisor baja la señal a dos tercios (5 V → 3.3 V) y el firmware multiplica por 1.5.</p>
     {DIV_SVG}
-    <p style="margin-top:8px">Van en: los 3 Echo, los 2 Po de pH y las 2 señales de flujo (7 divisores). <b>No</b> van en Trig, en las bases de los transistores, en la llave táctil ni en los potenciómetros.</p>
+    <p style="margin-top:8px">Van en: los 3 Echo, los 2 Po de pH y las 2 señales de flujo (7 divisores). <b>No</b> van en Trig, en las bases de los transistores, en el interruptor de la llave ni en los potenciómetros.</p>
   </div>
 </section>
 <section id="bombas"><h2>Bombas con TIP120 (igual para las 3)</h2><div class="panel scroll">{TIP_SVG}</div>
@@ -554,8 +557,8 @@ con las guías de <code>pruebas/</code> (enlaces al final).</p>{NAV}</header>
 <li>Patas del NPN con la cara plana hacia ti: 2N2222 y 2N3904 = <b>E · B · C</b>; BC547 = <b>C · B · E</b>. Revísalo antes de soldar.</li>
 <li>Verde = la ruta actual es lluvia filtrada (el ESP32 lo decide con <code>tlaloc/tap/route</code>).</li></ul></div></section>
 <section id="toque" class="grid2">
-  <div class="panel"><h2>Llave táctil del jardín</h2>{TOQUE_SVG}
-    <p style="margin-top:8px">Un toque abre, otro cierra; se cierra sola a los 3 min. Calibra el umbral con la prueba 07.</p></div>
+  <div class="panel"><h2>Llave del jardín (interruptor)</h2>{TOQUE_SVG}
+    <p style="margin-top:8px">Cada cambio del interruptor (hundir o soltar) abre o cierra la llave; se cierra sola a los 3 min. Revísalo con la prueba 07.</p></div>
   <div class="panel"><h2>Potenciómetros (turbidez simulada T3 y T1)</h2>{POT_DET_SVG}
     <p style="margin-top:8px">Cada uno gira de 0 a 20 NTU. En la web salen con la etiqueta <b>SIMULATED</b>. El de T3 decide si el lote cumple (≤ 5 NTU) y si P2 se puede usar.</p></div>
 </section>
@@ -575,7 +578,7 @@ con las guías de <code>pruebas/</code> (enlaces al final).</p>{NAV}</header>
 <li><a href="../pruebas/04_flujo/conexiones.html">04 · Flujo YF-S401 ×2</a>: pulsos por litro.</li>
 <li><a href="../pruebas/05_rele_bombas/conexiones.html">05 · Bombas con TIP120</a>: primero con un LED, luego con las bombas sumergidas.</li>
 <li><a href="../pruebas/06_wifi_mqtt/conexiones.html">06 · WiFi + MQTT</a>: el ESP32 habla con el servidor.</li>
-<li><a href="../pruebas/07_llave_tactil/conexiones.html">07 · Llave táctil</a>: calibrar el umbral de toque.</li>
+<li><a href="../pruebas/07_llave_tactil/conexiones.html">07 · Llave del jardín</a>: revisar que el interruptor abre y cierra.</li>
 <li><a href="../pruebas/08_leds/conexiones.html">08 · LEDs de las llaves</a>: azul / verde con un pin.</li>
 <li>Copia las calibraciones a <code>firmware/tlaloc/tlaloc.ino</code>, pon en <code>true</code> las banderas <code>USAR_…</code> de lo que ya pasó su prueba, pon WiFi e IP del servidor, súbelo y abre <code>http://localhost:5050</code>.</li>
 </ol></section>
@@ -672,21 +675,20 @@ publicado: T1 60% · T2 45% · T3 78%""",
          falla=["<b>No conecta al WiFi:</b> el ESP32 solo usa 2.4 GHz. En el hotspot del iPhone activa \"Maximizar compatibilidad\".",
                 "<b>MQTT falló (-2):</b> IP equivocada, servidor apagado o el Firewall de Windows bloquea Python. La primera vez que arranca el servidor, Windows pregunta: permite redes <b>privadas y públicas</b>.",
                 "<b>Red de la escuela:</b> puede aislar los dispositivos. Usa el hotspot del celular para la computadora y el ESP32."]),
-    dict(c="07_llave_tactil", n="07", t="Llave táctil del jardín", ids=["touch"], det=TOQUE_SVG,
-         lead="Un cable de GPIO32 al aluminio de la llave. Esta prueba mide el valor en reposo y te ayuda a calibrar el umbral del toque.",
-         mat="1 jumper (o cable) de menos de 30 cm · papel aluminio · cinta transparente",
-         sal="""=== Prueba 07 · Llave táctil (GPIO32) ===
-Midiendo base 2 s: NO toques la llave...
-Base = 62 · umbral = 43 (70 %)
-TOQUE -> llave ABIERTA
-TOQUE -> llave CERRADA""",
-         probar=["Al arrancar no toques la llave 2 s (mide la base).",
-                 "Escribe <b>v</b> para ver los valores: anota el número sin tocar y tocando.",
-                 "Toca: debe decir ABIERTA; toca otra vez: CERRADA. Si la dejas abierta, se cierra sola a los 3 min.",
-                 "Copia <code>TOQUE_RAZON</code> al firmware y pon <code>USAR_TOQUE = true</code>."],
-         falla=["<b>No detecta el toque:</b> sube <code>TOQUE_RAZON</code> (0.80) o acorta el cable.",
-                "<b>Se activa solo:</b> baja <code>TOQUE_RAZON</code> (0.60), aleja el cable de las bombas y escribe <b>b</b> para medir la base otra vez.",
-                "<b>Base casi 0:</b> el cable no está en GPIO32."]),
+    dict(c="07_llave_tactil", n="07", t="Llave del jardín (interruptor)", ids=["touch"], det=TOQUE_SVG,
+         lead="Interruptor de enclavamiento entre GPIO33 y GND. Cada cambio (hundir o soltar) abre o cierra la llave. Reemplazó a la llave táctil de aluminio el 29-nov.",
+         mat="1 interruptor de enclavamiento 8.5 mm (6 pines) · 2 jumpers",
+         sal="""=== Prueba 07 · Llave del jardín (interruptor, GPIO33) ===
+Al arrancar el botón está suelto (esto no cuenta como acción)
+Botón hundido -> llave ABIERTA
+Botón suelto -> llave CERRADA""",
+         probar=["Conecta la pata del <b>centro</b> de una fila a GPIO33 y la de la <b>orilla</b> de esa misma fila a GND.",
+                 "Hunde el botón: debe decir ABIERTA; suéltalo (o vuelve a presionarlo): CERRADA.",
+                 "Escribe <b>v</b> para ver el pin: LOW = hundido, HIGH = suelto.",
+                 "Si la dejas abierta, se cierra sola a los 3 min. Cuando funcione, sube otra vez <code>firmware/tlaloc</code>."],
+         falla=["<b>Nunca cambia:</b> escribe <b>escanear</b>; el pin que marque 0 con el botón hundido es donde llegó el cable. Ajusta <code>PIN_BOTON</code> / <code>PIN_TOQUE</code>.",
+                "<b>Siempre LOW:</b> usaste dos patas que siempre están unidas; prueba centro + la otra orilla.",
+                "<b>Cuenta dos veces:</b> sube <code>BOTON_MS</code> a 80."]),
     dict(c="08_leds", n="08", t="LEDs de las llaves (un pin)", ids=["leds"], det=LEDS_SVG, det_ancho=True,
          lead="6 llaves con LED: fregadero, lavabo y ducha siempre azules; inodoro, jardín y lavado azules con servicio y verdes con lluvia filtrada. Todo con GPIO13.",
          mat="1 NPN chico (2N2222 / BC547 / 2N3904) · 1 resistencia de 1 kΩ · 6 de 220 Ω · 6 LEDs azules · 3 LEDs verdes · mini protoboard · cables",
