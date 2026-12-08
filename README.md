@@ -13,7 +13,7 @@ Maqueta de un sistema doméstico que junta agua de lluvia, la filtra, revisa su 
 | 📘 **Booklet del proyecto** (documentación completa, 11 págs., inglés) | [`docs/Tlaloc-Booklet.pdf`](docs/Tlaloc-Booklet.pdf) |
 | 📗 Booklet corto (versión anterior, 6 págs.) | [`ProjectBooklet.Tlaloc.pdf`](ProjectBooklet.Tlaloc.pdf) |
 | 🎞️ **Diapositivas de la presentación final** | [`docs/Tlaloc-Pitch-Deck.pptx`](docs/Tlaloc-Pitch-Deck.pptx) · [PDF](docs/Tlaloc-Pitch-Deck.pdf) |
-| 🎥 **Videos** (presentación final y participación) | ver [Videos](#videos) |
+| 🎥 **Video de la presentación final** (sesión completa) | [Google Drive](https://drive.google.com/file/d/17_y2r6lqswphDLMfWSgoldzznCWbsvks/view?usp=sharing) · ver [Videos](#videos) |
 | 🔌 **Circuito** (no hicimos PCB: diagrama de conexiones, tabla de pines, alimentación y armado) | [`docs/circuito/`](docs/circuito/) |
 | 📄 **Manuales** del procesador y los sensores | [`docs/manuales/`](docs/manuales/) |
 | 🧪 **Pruebas por componente** con su guía | [`pruebas/`](pruebas/) |
@@ -111,12 +111,13 @@ Cinco pantallas (Home, Water, Usage, Control, Lalo) + alertas + ajustes. Lalo re
 
 Abril Odette Jiménez Sánchez · Arturo Sebastián García Soto · Georgina García Martínez · Eithan Marc Banhaim
 
-Proyecto final de IoT · Tecnológico de Monterrey · diciembre 2026.
+Implementation of Internet of Things · Grupo 502 · Prof. Pedro Nájera García
+Tecnológico de Monterrey, Campus Querétaro · diciembre 2026.
 
 ## Videos
 
-- Presentación final (presentación, demostración y preguntas): *link pendiente*
-- Video de participación: *link pendiente*
+- 🎥 **Presentación final · sesión completa de 15 min** (presentación, demostración y preguntas de los jueces): [Evidencia Oral "Tlaloc" · Google Drive](https://drive.google.com/file/d/17_y2r6lqswphDLMfWSgoldzznCWbsvks/view?usp=sharing)
+- **Participación de cada integrante:** en la misma grabación; al inicio se identifican el proyecto y los cuatro integrantes, y cada uno presenta su parte.
 
 ## Referencias
 
